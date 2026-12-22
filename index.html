@@ -717,7 +717,7 @@
       { name: 'Kajsa Kling', flag: '🇸🇪', d: 2007, p: 2016, r: 2018, SL: 58, GS: 80, SG: 88, DH: 88, AC: 68 },
       { name: 'Therese Borssén', flag: '🇸🇪', d: 2003, p: 2007, r: 2013, SL: 89, GS: 70, SG: 54, DH: 50, AC: 58 },
       { name: 'Emelie Wikström', flag: '🇸🇪', d: 2009, p: 2016, r: 2021, SL: 88, GS: 72, SG: 54, DH: 50, AC: 58 },
-      { name: 'Anja Blieninger / Monika Hübner', flag: '🇩🇪', d: 2004, p: 2011, r: 2014, SL: 84, GS: 74, SG: 54, DH: 50, AC: 58 },
+      { name: 'Monika Hübner', flag: '🇩🇪', d: 2004, p: 2011, r: 2014, SL: 84, GS: 74, SG: 54, DH: 50, AC: 58 },
       { name: 'Kathrin Hölzl', flag: '🇩🇪', d: 2001, p: 2010, r: 2013, SL: 78, GS: 92, SG: 58, DH: 52, AC: 60 },
       { name: 'Christina Geiger', flag: '🇩🇪', d: 2008, p: 2012, r: 2020, SL: 88, GS: 70, SG: 54, DH: 50, AC: 58 },
       { name: 'Nastasia Noens', flag: '🇫🇷', d: 2006, p: 2016, r: 2023, SL: 88, GS: 70, SG: 54, DH: 50, AC: 58 },
@@ -1332,13 +1332,22 @@
         r.seasonWins = { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
         const actD = ALL_DISCS.filter(d => r.activeDiscs[d]);
         const rPool = actD.length ? actD : ALL_DISCS;
-        if (r.age <= 30) {
+       if (r.isHistorical && r.base) {
+          ALL_DISCS.forEach(d => {
+            r[d] = getHistoricalRating(r.base[d], state.seasonYear, r.debutYear, r.peakYear, r.retireYear);
+          });
+        } else if (r.age <= 30) {
           const rAvg = Math.round(rPool.reduce((a, d) => a + r[d], 0) / rPool.length);
           const tp = calcRivalTP(rAvg);
           for (let i = 0; i < tp; i++) { const d = rPool[Math.floor(Math.random() * rPool.length)]; r[d] = Math.min(97, r[d] + 1); }
         } else {
-          const drop = r.age <= 32 ? 3 : (r.age <= 34 ? 4 : 5);
-          for (let i = 0; i < drop; i++) { const d = rPool[Math.floor(Math.random() * rPool.length)]; r[d] = Math.max(55, r[d] - 1); }
+          const drop = r.age <= 32 ? 2 : (r.age <= 34 ? 3 : 4);
+          for (let i = 0; i < drop; i++) {
+            const dPool = rPool.filter(d => r[d] > 55);
+            if (!dPool.length) break;
+            const d = dPool[Math.floor(Math.random() * dPool.length)];
+            r[d] = Math.max(55, r[d] - 1);
+          }
         }
         r.activeDiscs = pickRivalActiveDiscs(r);
         if ((r.isHistorical && state.seasonYear > r.retireYear) || (!r.isHistorical && r.age >= 35 && Math.random() < 0.35)) r.retired = true;
