@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fis-wc-women-v1';
+const CACHE_NAME = 'fis-wc-women-v2';
 const ASSETS = [
   './',
   './index.html',
