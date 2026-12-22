@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>FIS Svjetski Kup (Ž) — Era 2007–2026</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #243247;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #0ea5e9;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --me-row: rgba(59, 130, 246, 0.22);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #0284c7;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --me-row: rgba(29, 78, 216, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 36px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 100%);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .topbar-title h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+    .topbar-title p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .topbar-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 12px; }
+
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .nav-tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 4px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .nav-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .sub-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+    .sub-tabs::-webkit-scrollbar { display: none; }
+    .sub-tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sub-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+      background: var(--primary);
+      width: 100%;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-success { background: var(--success); }
+    .btn-warning { background: var(--warning); color: #0f172a; }
+    .btn-danger  { background: var(--danger); }
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    .stat-row { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; }
+    .stat-header { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 5px; gap: 8px; }
+
+    .plus-btn {
+      background: var(--success);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+
+    .bar-bg { height: 7px; background: rgba(148, 163, 184, 0.22); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.3s; }
+
+    .tp-banner {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #34d399;
+      margin-bottom: 10px;
+    }
+    body.light .tp-banner { color: #047857; }
+
+    .disc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 8px 0 10px; }
+    .disc-toggle {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 2px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .disc-toggle.on { border-color: var(--primary); background: rgba(59, 130, 246, 0.16); color: var(--text); }
+    .disc-toggle.disabled { opacity: 0.45; pointer-events: none; }
+    .disc-toggle .d-code { font-size: 12px; font-weight: 800; display: block; }
+    .disc-toggle .d-state { font-size: 10px; font-weight: 700; margin-top: 2px; display: block; }
+    .disc-toggle.on .d-state { color: #60a5fa; }
+
+    .workload-banner {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .pb-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 10px; }
+    .pb-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 9px; padding: 7px 3px; text-align: center; }
+    .pb-box span { display: block; font-size: 10px; color: var(--muted); font-weight: 700; }
+    .pb-box strong { display: block; font-size: 12px; margin-top: 2px; }
+
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .summary-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .summary-box .s-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .summary-box .s-val { font-size: 16px; font-weight: 800; margin-top: 4px; }
+
+    .sponsor-box { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 11px; padding: 10px; }
+    .sponsor-controls { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .me-banner {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.42);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .split-box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 4px; }
+    .split-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 12px; }
+    .split-item .sp-label { font-size: 10px; color: var(--muted); display: block; }
+    .split-green { color: #34d399; font-weight: 800; }
+    .split-red { color: #f87171; font-weight: 800; }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 800; background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+    .badge-sp  { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+    .badge-zoi { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+    .badge-fin { background: rgba(168, 85, 247, 0.22); color: #c084fc; }
+    .badge-era { background: rgba(244, 63, 94, 0.25); color: #fda4af; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; color: var(--muted); font-size: 11px; font-weight: 700; padding: 7px 5px; border-bottom: 1px solid var(--border); }
+    td { padding: 8px 5px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); vertical-align: middle; }
+    tr.clickable-row { cursor: pointer; }
+    tr.me-row { background: var(--me-row); font-weight: 800; }
+    tr.me-row td { color: #60a5fa; }
+    body.light tr.me-row td { color: #1d4ed8; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+
+    .hof-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .hof-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hof-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .wiki-p { font-size: 13px; line-height: 1.55; margin-bottom: 10px; }
+    .wiki-h {
+      font-size: 13px;
+      font-weight: 800;
+      color: #60a5fa;
+      margin: 14px 0 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    body.light .wiki-h { color: #1d4ed8; }
+
+    .cal-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 6px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); font-size: 13px; gap: 8px; }
+    .cal-item.done { opacity: 0.72; }
+    .cal-item.next { background: rgba(59, 130, 246, 0.14); border-radius: 8px; padding: 8px; font-weight: 700; }
+    .cal-rank-tag { font-size: 11px; font-weight: 800; color: #34d399; margin-right: 5px; }
+    body.light .cal-rank-tag { color: #059669; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+    }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-title">
+      <h1 id="headerTitle">⛷️ FIS Era (Ž) 2007/08</h1>
+      <p id="headerSub">Učitavanje...</p>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+      <button class="icon-btn" onclick="openNewCareerModal()">+ Nova</button>
+      <button class="icon-btn" onclick="resetGame()">🔄 Reset</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="career" onclick="setMainTab('career')">🏠 Karijera</button>
+      <button class="nav-tab" data-tab="race" onclick="setMainTab('race')">🏁 Utrka</button>
+      <button class="nav-tab" data-tab="standings" onclick="setMainTab('standings')">🏆 Poredak</button>
+      <button class="nav-tab" data-tab="calendar" onclick="setMainTab('calendar')">📅 Kalendar</button>
+    </div>
+    <div id="appContent"></div>
+  </div>
+
+  <div id="skierProfileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSkierProfileModal()">
+    <div class="modal" id="skierProfileBody"></div>
+  </div>
+
+  <div id="newCareerModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="card-title">
+        <span>🎿 Nova karijera — Žene (Era 2007/08 → 2025/26)</span>
+        <button class="icon-btn" style="color:var(--text);border-color:var(--border)" onclick="closeNewCareerModal()">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Ime i prezime skijašice</label>
+        <div style="display:flex;gap:6px">
+          <input type="text" id="newSkierName" value="" placeholder="Upiši ime..." />
+          <button type="button" class="btn btn-secondary" style="width:auto;padding:0 12px" onclick="randomizeNameOnly()">🎲</button>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-bottom:10px">
+        <div class="form-group" style="margin:0">
+          <label>Država</label>
+          <div style="display:flex;gap:6px">
+            <select id="newSkierCountry"></select>
+            <button type="button" class="btn btn-secondary" style="width:auto;padding:0 10px" onclick="randomizeCountryOnly()">🎲</button>
+          </div>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label>Dob (17–24 god.)</label>
+          <div style="display:flex;gap:6px">
+            <input type="number" id="newSkierAge" min="17" max="24" value="18" />
+            <button type="button" class="btn btn-secondary" style="width:auto;padding:0 10px" onclick="randomizeAgeOnly()">🎲</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Tip skijašice (brzi odabir)</label>
+        <div class="btn-row-3">
+          <button type="button" class="btn btn-secondary" style="padding:8px 4px;font-size:12px" onclick="applySkierArchetype('tech')">🎯 Tehničarka</button>
+          <button type="button" class="btn btn-secondary" style="padding:8px 4px;font-size:12px" onclick="applySkierArchetype('speed')">⚡ Brzinka</button>
+          <button type="button" class="btn btn-secondary" style="padding:8px 4px;font-size:12px" onclick="applySkierArchetype('all')">⚖️ All-rounder</button>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-header"><span>SL — Slalom</span><span id="valSL">68/97</span></div>
+        <input type="range" id="statSL" min="55" max="82" value="68" oninput="document.getElementById('valSL').textContent=this.value+'/97'" style="width:100%" />
+      </div>
+      <div class="stat-row">
+        <div class="stat-header"><span>GS — Veleslalom</span><span id="valGS">66/97</span></div>
+        <input type="range" id="statGS" min="55" max="82" value="66" oninput="document.getElementById('valGS').textContent=this.value+'/97'" style="width:100%" />
+      </div>
+      <div class="stat-row">
+        <div class="stat-header"><span>SG — Super-G</span><span id="valSG">62/97</span></div>
+        <input type="range" id="statSG" min="55" max="82" value="62" oninput="document.getElementById('valSG').textContent=this.value+'/97'" style="width:100%" />
+      </div>
+      <div class="stat-row">
+        <div class="stat-header"><span>DH — Spust</span><span id="valDH">61/97</span></div>
+        <input type="range" id="statDH" min="55" max="82" value="61" oninput="document.getElementById('valDH').textContent=this.value+'/97'" style="width:100%" />
+      </div>
+      <div class="stat-row" style="margin-bottom:12px">
+        <div class="stat-header"><span>AC — Kombinacija (do 2019/20)</span><span id="valAC">65/97</span></div>
+        <input type="range" id="statAC" min="55" max="82" value="65" oninput="document.getElementById('valAC').textContent=this.value+'/97'" style="width:100%" />
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="randomizeNewSkier()">🎲 Sve nasumično</button>
+        <button type="button" class="btn btn-success" onclick="createNewCareer()">🚀 Započni 2007/08</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="editCalendarModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="card-title">
+        <span>✏️ Ručni raspored sezone</span>
+        <button class="icon-btn" style="color:var(--text);border-color:var(--border)" onclick="closeEditCalendarModal()">✕</button>
+      </div>
+      <p class="muted" style="margin-bottom:10px">Uključi ili isključi pojedine utrke u sezoni (utrke SP/ZOI su fiksne):</p>
+      <div id="editCalendarList" style="max-height:55vh;overflow-y:auto;margin-bottom:12px"></div>
+      <button class="btn btn-success" onclick="saveEditedCalendar()">💾 Spremi kalendar</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'fis_wc_era_women_2007_v1';
+    const IDB_NAME = 'fis_wc_era_women_db';
+    const IDB_STORE = 'save';
+    const START_YEAR = 2007;
+    const WC_POINTS = [100, 80, 60, 50, 45, 40, 36, 32, 29, 26, 24, 22, 20, 18, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+    const ALL_DISCS = ['SL', 'GS', 'SG', 'DH', 'AC'];
+    const DISC_NAMES = { SL: 'Slalom', GS: 'Veleslalom', SG: 'Super-G', DH: 'Spust', AC: 'Kombinacija' };
+
+    function isAcActive(seasonYear) { return seasonYear <= 2019; }
+    function getActiveDiscsForYear(seasonYear) { return isAcActive(seasonYear) ? ['SL', 'GS', 'SG', 'DH', 'AC'] : ['SL', 'GS', 'SG', 'DH']; }
+    function isTwoRunDisc(disc) { return disc === 'SL' || disc === 'GS' || disc === 'AC'; }
+    function formatRaceTime(sec) {
+      if (sec == null || isNaN(sec)) return '—';
+      const m = Math.floor(sec / 60);
+      const s = (sec % 60).toFixed(2).padStart(5, '0');
+      return m > 0 ? `${m}:${s}` : `${s}`;
+    }
+
+    const WEATHER_LIST = [
+      { label: '☀️ Vedro / Ledena staza', dnfMod: 0, riskBonus: -0.08 },
+      { label: '❄️ Snijeg / Meka podloga', dnfMod: 0.02, riskBonus: 0.05 },
+      { label: '🌫️ Magla / Smanjena vidljivost', dnfMod: 0.03, riskBonus: 0.08 }
+    ];
+
+    function getLeaderIds(disc) {
+      const ov = buildStandingsList('overall');
+      const dList = buildStandingsList(disc);
+      return {
+        yellowId: ov.length && ov[0].pts > 0 ? ov[0].id : null,
+        redId: dList.length && dList[0].pts > 0 ? dList[0].id : null
+      };
+    }
+
+    // --- IndexedDB spremanje ---
+    function openSaveDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function saveState() {
+      openSaveDB().then(db => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(JSON.stringify(state), STORAGE_KEY);
+      }).catch(e => {
+        console.warn('Greška pri spremanju u IndexedDB:', e);
+      });
+    }
+
+    function loadState() {
+      state = createInitialState('', RANDOM_NAMES[0], { SL: 68, GS: 66, SG: 62, DH: 61, AC: 65 });
+      openSaveDB().then(db => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+        req.onsuccess = () => {
+          if (req.result) {
+            try {
+              state = JSON.parse(req.result);
+              render();
+              return;
+            } catch (e) {}
+          }
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            try {
+              state = JSON.parse(raw);
+              saveState();
+              localStorage.removeItem(STORAGE_KEY);
+              render();
+              return;
+            } catch (e) {}
+          }
+          openNewCareerModal();
+        };
+      }).catch(() => {
+        openNewCareerModal();
+      });
+    }
+
+    function resetGame() {
+      if (!confirm('Resetirati cijelu igru i krenuti ispočetka?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      openSaveDB().then(db => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(STORAGE_KEY);
+      }).catch(() => {});
+      liveRace = null;
+      openNewCareerModal();
+    }
+
+    const RANDOM_NAMES = [
+      { code: 'HR', name: 'Hrvatska', flag: '🇭🇷', first: ['Ana','Ivana','Lana','Maja','Sara','Nika','Elena','Karla','Ema','Mia','Tena','Dora','Lucija'], last: ['Novak','Radić','Božić','Kovačić','Babić','Horvat','Vuković','Matić','Pavić','Blažević','Jurić','Tomić','Marić'] },
+      { code: 'AT', name: 'Austrija', flag: '🇦🇹', first: ['Anna','Julia','Lisa','Laura','Katharina','Sarah','Hannah','Nina','Elena','Lena','Sofia'], last: ['Berger','Leitner','Hofer','Winkler','Bauer','Eder','Steiner','Pichler','Huber','Wagner','Moser','Brunner'] },
+      { code: 'CH', name: 'Švicarska', flag: '🇨🇭', first: ['Lara','Michelle','Corinne','Wendy','Jasmine','Melanie','Nadine','Elena','Laura','Sarah','Céline'], last: ['Keller','Frei','Gerber','Baumann','Bühler','Schmid','Wüthrich','Suter','Arnold','Vogel','Kuhn','Egli'] },
+      { code: 'NO', name: 'Norveška', flag: '🇳🇴', first: ['Nora','Ingrid','Maja','Emma','Sofie','Thea','Vilde','Kaja','Tiril','Mina','Ida'], last: ['Johansen','Hansen','Olsen','Larsen','Nilsen','Bakke','Hagen','Dahl','Lund','Moen','Solberg','Holm'] },
+      { code: 'FR', name: 'Francuska', flag: '🇫🇷', first: ['Emma','Léa','Chloé','Camille','Manon','Inès','Laura','Clara','Marie','Julie','Romane'], last: ['Laurent','Moreau','Chevalier','Mercier','Garnier','Faure','Rousseau','Blanc','Gauthier','Perrin','Morin'] },
+      { code: 'IT', name: 'Italija', flag: '🇮🇹', first: ['Sofia','Giulia','Chiara','Federica','Elena','Martina','Sara','Marta','Alice','Beatrice'], last: ['Rossi','Bianchi','Conti','Moretti','Barbieri','Fontana','Lombardi','Galli','Ferri','Marchetti','Rinaldi'] },
+      { code: 'DE', name: 'Njemačka', flag: '🇩🇪', first: ['Emma','Hannah','Mia','Lena','Lea','Laura','Anna','Julia','Marie','Clara','Kira'], last: ['Weber','Becker','Hoffmann','Schäfer','Koch','Bauer','Richter','Klein','Wolf','Neumann','Krüger'] },
+      { code: 'US', name: 'SAD', flag: '🇺🇸', first: ['Emma','Olivia','Mikaela','Hannah','Grace','Chloe','Lily','Madison','Lauren','Haley','Paula'], last: ['Davis','Wilson','Taylor','Anderson','Thomas','Moore','Martin','Thompson','White','Harris','Clark'] },
+      { code: 'SI', name: 'Slovenija', flag: '🇸🇮', first: ['Tina','Ilka','Ana','Meta','Nika','Eva','Sara','Maja','Neja','Klara','Tjaša'], last: ['Novak','Horvat','Kovačič','Krajnc','Zupančič','Potočnik','Kovač','Mlakar','Kos','Vidmar','Golob'] },
+      { code: 'SE', name: 'Švedska', flag: '🇸🇪', first: ['Sara','Anna','Hanna','Frida','Emma','Maja','Elsa','Elin','Ida','Sofia','Moa'], last: ['Andersson','Johansson','Karlsson','Nilsson','Eriksson','Larsson','Olsson','Persson','Svensson','Lindberg'] },
+      { code: 'CA', name: 'Kanada', flag: '🇨🇦', first: ['Emma','Chloe','Olivia','Sophie','Marie','Laurence','Valérie','Ali','Erin','Julia','Britt'], last: ['Tremblay','Gagnon','Roy','Côté','Bouchard','Gauthier','Morin','Lavoie','Fortin','MacDonald','Stewart'] },
+      { code: 'FI', name: 'Finska', flag: '🇫🇮', first: ['Aino','Emma','Sofia','Oona','Salla','Riikka','Tanja','Hanna','Lotta'], last: ['Korhonen','Virtanen','Mäkinen','Nieminen','Mäkelä','Hämäläinen','Laine','Heikkinen'] },
+      { code: 'GB', name: 'Velika Britanija', flag: '🇬🇧', first: ['Emily','Sophie','Emma','Amelia','Olivia','Charlotte','Hannah','Lucy','Alice'], last: ['Smith','Jones','Taylor','Brown','Williams','Wilson','Davies','Evans','Wright'] },
+      { code: 'CZ', name: 'Češka', flag: '🇨🇿', first: ['Tereza','Anna','Eliška','Ester','Šárka','Lucie','Karolína','Klára'], last: ['Nováková','Svobodová','Novotná','Dvořáková','Černá','Procházková','Kučerová','Veselá'] },
+      { code: 'SK', name: 'Slovačka', flag: '🇸🇰', first: ['Petra','Veronika','Jana','Zuzana','Katarína','Barbora','Simona','Michaela'], last: ['Kováčová','Vargová','Tóthová','Nagyová','Balážová','Molnárová','Lukáčová','Kollárová'] },
+      { code: 'PL', name: 'Poljska', flag: '🇵🇱', first: ['Anna','Maria','Zuzanna','Julia','Maja','Alicja','Maryna','Katarzyna'], last: ['Nowak','Kowalska','Wiśniewska','Wójcik','Kowalczyk','Kamińska','Lewandowska'] },
+      { code: 'BG', name: 'Bugarska', flag: '🇧🇬', first: ['Elena','Maria','Anna','Victoriya','Daria','Yoana','Raya','Simona'], last: ['Ivanova','Georgieva','Dimitrova','Petrova','Nikolova','Hristova','Stoyanova'] },
+      { code: 'ES', name: 'Španjolska', flag: '🇪🇸', first: ['María','Lucía','Sofía','Martina','Paula','Julia','Sara','Carmen'], last: ['García','Martínez','López','Sánchez','González','Pérez','Rodríguez','Fernández'] },
+      { code: 'AD', name: 'Andora', flag: '🇦🇩', first: ['Carla','Laia','Marta','Anna','Mireia','Clàudia','Sara','Julia'], last: ['Vila','Casal','Font','Serra','Soler','Puig','Riera','Martí'] },
+      { code: 'BE', name: 'Belgija', flag: '🇧🇪', first: ['Emma','Louise','Marie','Olivia','Julia','Mila','Nora','Charlotte'], last: ['Peeters','Janssens','Maes','Jacobs','Mertens','Willems','Claes','Goossens'] },
+      { code: 'NL', name: 'Nizozemska', flag: '🇳🇱', first: ['Emma','Julia','Sophie','Tess','Sara','Mila','Lotte','Anna'], last: ['de Jong','Jansen','de Vries','van den Berg','Bakker','Visser','Smit','Meijer'] },
+      { code: 'LI', name: 'Lihtenštajn', flag: '🇱🇮', first: ['Tina','Anna','Lena','Nina','Laura','Sarah','Julia','Nina'], last: ['Büchel','Hasler','Frick','Marx','Beck','Ritter','Schädler'] },
+      { code: 'JP', name: 'Japan', flag: '🇯🇵', first: ['Yui','Aoi','Hina','Sakura','Mio','Asa','Hana','Yuna'], last: ['Sato','Suzuki','Takahashi','Tanaka','Watanabe','Ito','Yamamoto','Nakamura'] },
+      { code: 'KR', name: 'Južna Koreja', flag: '🇰🇷', first: ['Seo-yeon','Ji-woo','Min-seo','Ha-eun','Soo-jin','Ye-rin','Ji-hye'], last: ['Kim','Lee','Park','Choi','Jung','Kang','Cho','Yoon'] },
+      { code: 'RU', name: 'Rusija', flag: '🇷🇺', first: ['Anna','Maria','Elena','Sofia','Daria','Alina','Polina','Yulia'], last: ['Smirnova','Ivanova','Kuznetsova','Popova','Sokolova','Lebedeva','Kozlova','Novikova'] },
+      { code: 'BR', name: 'Brazil', flag: '🇧🇷', first: ['Ana','Julia','Maria','Sofia','Beatriz','Laura','Camila','Isabela'], last: ['Silva','Santos','Oliveira','Souza','Rodrigues','Ferreira','Alves','Pereira'] },
+      { code: 'AR', name: 'Argentina', flag: '🇦🇷', first: ['Sofía','Valentina','Camila','Lucía','Martina','Paula','Florencia','Micaela'], last: ['González','Rodríguez','Gómez','Fernández','López','Díaz','Martínez','Pérez'] },
+      { code: 'CL', name: 'Čile', flag: '🇨🇱', first: ['Sofía','Emilia','Isidora','Florencia','Martina','Camila','Valentina','Catalina'], last: ['Muñoz','Rojas','Díaz','Pérez','Soto','Contreras','Silva','Sepúlveda'] },
+      { code: 'AU', name: 'Australija', flag: '🇦🇺', first: ['Charlotte','Olivia','Amelia','Isla','Mia','Grace','Chloe','Sienna'], last: ['Smith','Jones','Williams','Brown','Wilson','Taylor','Johnson','White','Martin'] },
+      { code: 'NZ', name: 'Novi Zeland', flag: '🇳🇿', first: ['Alice','Charlotte','Olivia','Isla','Ruby','Sophie','Lucy','Emma'], last: ['Smith','Wilson','Williams','Brown','Taylor','Anderson','Thompson','Campbell'] },
+      { code: 'RS', name: 'Srbija', flag: '🇷🇸', first: ['Ana','Jelena','Milica','Teodora','Sara','Jovana','Katarina','Sofija'], last: ['Jovanović','Petrović','Nikolić','Marković','Đorđević','Stojanović','Ilić','Stanković'] },
+      { code: 'BA', name: 'BiH', flag: '🇧🇦', first: ['Amina','Elvedina','Sara','Emina','Lejla','Ana','Maja','Ivana'], last: ['Hodžić','Hadžić','Kovačević','Babić','Delić','Marić','Popović','Begić'] }
+    ];
+
+    const SPONSORS = [
+      { id: 'atomic', name: 'Atomic Racing', bonus: { SL: 1, GS: 1, SG: 0, DH: 0, AC: 1 }, desc: '+1 SL, +1 GS, +1 AC (doživotno)' },
+      { id: 'head', name: 'HEAD Worldcup Rebels', bonus: { SL: 0, GS: 0, SG: 1, DH: 1, AC: 0 }, desc: '+1 DH, +1 SG (doživotno)' },
+      { id: 'fischer', name: 'Fischer RC4', bonus: { SL: 1, GS: 0, SG: 0, DH: 0, AC: 1 }, desc: '+1 SL, +1 AC (doživotno)' },
+      { id: 'rossignol', name: 'Rossignol Hero', bonus: { SL: 0, GS: 1, SG: 1, DH: 0, AC: 0 }, desc: '+1 GS, +1 SG (doživotno)' },
+      { id: 'salomon', name: 'Salomon S/Race', bonus: { SL: 1, GS: 0, SG: 0, DH: 1, AC: 0 }, desc: '+1 SL, +1 DH (doživotno)' },
+      { id: 'stoeckli', name: 'Stöckli Laser', bonus: { SL: 0, GS: 1, SG: 0, DH: 1, AC: 0 }, desc: '+1 GS, +1 DH (doživotno)' },
+      { id: 'clean', name: 'Bez bonusa (Čista karijera)', bonus: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, desc: 'Bez bonusa na ocjene' }
+    ];
+
+    const MAJOR_EVENTS = {
+      2009: { type: 'SP',  host: "SP Val d'Isère 2009", flag: '🇫🇷' },
+      2010: { type: 'ZOI', host: 'ZOI Vancouver 2010', flag: '🇨🇦' },
+      2011: { type: 'SP',  host: 'SP Garmisch 2011', flag: '🇩🇪' },
+      2013: { type: 'SP',  host: 'SP Schladming 2013', flag: '🇦🇹' },
+      2014: { type: 'ZOI', host: 'ZOI Soči 2014', flag: '🇷🇺' },
+      2015: { type: 'SP',  host: 'SP Beaver Creek 2015', flag: '🇺🇸' },
+      2017: { type: 'SP',  host: 'SP St. Moritz 2017', flag: '🇨🇭' },
+      2018: { type: 'ZOI', host: 'ZOI Pyeongchang 2018', flag: '🇰🇷' },
+      2019: { type: 'SP',  host: 'SP Åre 2019', flag: '🇸🇪' },
+      2021: { type: 'SP',  host: 'SP Cortina 2021', flag: '🇮🇹' },
+      2022: { type: 'ZOI', host: 'ZOI Peking 2022', flag: '🇨🇳' },
+      2023: { type: 'SP',  host: 'SP Courchevel/Méribel 2023', flag: '🇫🇷' },
+      2025: { type: 'SP',  host: 'SP Saalbach 2025', flag: '🇦🇹' },
+      2026: { type: 'ZOI', host: 'ZOI Milano Cortina 2026', flag: '🇮🇹' }
+    };
+
+    const FINALS_BY_YEAR = {
+      2008: { venue: 'Bormio', flag: '🇮🇹' },
+      2009: { venue: 'Åre', flag: '🇸🇪' },
+      2010: { venue: 'Garmisch', flag: '🇩🇪' },
+      2011: { venue: 'Lenzerheide', flag: '🇨🇭' },
+      2012: { venue: 'Schladming', flag: '🇦🇹' },
+      2013: { venue: 'Lenzerheide', flag: '🇨🇭' },
+      2014: { venue: 'Lenzerheide', flag: '🇨🇭' },
+      2015: { venue: 'Méribel', flag: '🇫🇷' },
+      2016: { venue: 'St. Moritz', flag: '🇨🇭' },
+      2017: { venue: 'Aspen', flag: '🇺🇸' },
+      2018: { venue: 'Åre', flag: '🇸🇪' },
+      2019: { venue: 'Soldeu', flag: '🇦🇩' },
+      2020: { venue: 'Cortina', flag: '🇮🇹' },
+      2021: { venue: 'Lenzerheide', flag: '🇨🇭' },
+      2022: { venue: 'Courchevel/Méribel', flag: '🇫🇷' },
+      2023: { venue: 'Soldeu', flag: '🇦🇩' },
+      2024: { venue: 'Saalbach', flag: '🇦🇹' },
+      2025: { venue: 'Sun Valley', flag: '🇺🇸' },
+      2026: { venue: 'Kvitfjell/Hafjell', flag: '🇳🇴' }
+    };
+
+    const HISTORICAL_DB = [
+      { name: 'Lindsey Vonn', flag: '🇺🇸', d: 2000, p: 2010, r: 2019, SL: 68, GS: 86, SG: 96, DH: 97, AC: 91, wins: { SL: 0, GS: 0, SG: 3, DH: 4, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 2, b: 0 } },
+      { name: 'Maria Höfl-Riesch', flag: '🇩🇪', d: 2001, p: 2011, r: 2014, SL: 93, GS: 82, SG: 90, DH: 92, AC: 95, wins: { SL: 2, GS: 0, SG: 2, DH: 1, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Tina Maze', flag: '🇸🇮', d: 1999, p: 2013, r: 2015, SL: 92, GS: 95, SG: 93, DH: 92, AC: 95, wins: { SL: 0, GS: 5, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Marlies Schild', flag: '🇦🇹', d: 2001, p: 2011, r: 2014, SL: 96, GS: 76, SG: 58, DH: 54, AC: 82, wins: { SL: 13, GS: 0, SG: 0, DH: 0, AC: 1 }, globes: { overall: 0, SL: 1, GS: 0, SG: 0, DH: 0, AC: 1 }, zoi: { g: 0, s: 1, b: 1 }, sp: { g: 0, s: 1, b: 2 } },
+      { name: 'Anja Pärson', flag: '🇸🇪', d: 1998, p: 2005, r: 2012, SL: 90, GS: 90, SG: 89, DH: 88, AC: 92, wins: { SL: 18, GS: 11, SG: 4, DH: 2, AC: 2 }, globes: { overall: 2, SL: 1, GS: 3, SG: 0, DH: 0, AC: 0 }, zoi: { g: 1, s: 1, b: 3 }, sp: { g: 7, s: 1, b: 3 } },
+      { name: 'Nicole Hosp', flag: '🇦🇹', d: 2001, p: 2007, r: 2015, SL: 91, GS: 90, SG: 86, DH: 80, AC: 91, wins: { SL: 4, GS: 4, SG: 0, DH: 0, AC: 0 }, globes: { overall: 1, SL: 0, GS: 1, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 1, b: 0 }, sp: { g: 1, s: 1, b: 1 } },
+      { name: 'Tanja Poutiainen', flag: '🇫🇮', d: 1997, p: 2009, r: 2014, SL: 91, GS: 91, SG: 56, DH: 52, AC: 60, wins: { SL: 4, GS: 2, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 1, GS: 1, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 1, b: 0 }, sp: { g: 0, s: 2, b: 0 } },
+      { name: 'Kathrin Zettel', flag: '🇦🇹', d: 2004, p: 2010, r: 2015, SL: 92, GS: 92, SG: 74, DH: 62, AC: 90, wins: { SL: 0, GS: 2, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Denise Karbon', flag: '🇮🇹', d: 1998, p: 2008, r: 2014, SL: 68, GS: 92, SG: 58, DH: 52, AC: 58, wins: { SL: 0, GS: 1, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 1, b: 1 } },
+      { name: 'Julia Mancuso', flag: '🇺🇸', d: 1999, p: 2011, r: 2018, SL: 64, GS: 88, SG: 90, DH: 90, AC: 90, wins: { SL: 0, GS: 1, SG: 1, DH: 2, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 1, s: 0, b: 0 }, sp: { g: 0, s: 1, b: 1 } },
+      { name: 'Renate Götschl', flag: '🇦🇹', d: 1993, p: 2005, r: 2009, SL: 55, GS: 72, SG: 89, DH: 90, AC: 72, wins: { SL: 1, GS: 0, SG: 17, DH: 24, AC: 4 }, globes: { overall: 1, SL: 0, GS: 0, SG: 3, DH: 5, AC: 0 }, zoi: { g: 0, s: 1, b: 1 }, sp: { g: 3, s: 4, b: 2 } },
+      { name: 'Elisabeth Görgl', flag: '🇦🇹', d: 2000, p: 2011, r: 2017, SL: 72, GS: 88, SG: 90, DH: 90, AC: 88, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Šárka Strachová', flag: '🇨🇿', d: 2002, p: 2009, r: 2017, SL: 91, GS: 74, SG: 58, DH: 54, AC: 78, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 1, s: 0, b: 1 } },
+      { name: 'Veronika Velez-Zuzulová', flag: '🇸🇰', d: 2000, p: 2016, r: 2018, SL: 92, GS: 74, SG: 55, DH: 52, AC: 60 },
+      { name: 'Maria Pietilä Holmner', flag: '🇸🇪', d: 2002, p: 2011, r: 2018, SL: 90, GS: 88, SG: 58, DH: 54, AC: 62 },
+      { name: 'Manuela Mölgg', flag: '🇮🇹', d: 2000, p: 2010, r: 2018, SL: 88, GS: 90, SG: 58, DH: 52, AC: 60 },
+      { name: 'Nadia Fanchini', flag: '🇮🇹', d: 2003, p: 2014, r: 2020, SL: 55, GS: 84, SG: 89, DH: 90, AC: 68 },
+      { name: 'Elena Fanchini', flag: '🇮🇹', d: 2005, p: 2015, r: 2020, SL: 52, GS: 68, SG: 85, DH: 89, AC: 60 },
+      { name: 'Dominique Gisin', flag: '🇨🇭', d: 2005, p: 2014, r: 2015, SL: 58, GS: 78, SG: 87, DH: 90, AC: 82 },
+      { name: 'Fabienne Suter', flag: '🇨🇭', d: 2002, p: 2016, r: 2017, SL: 58, GS: 80, SG: 89, DH: 90, AC: 72 },
+      { name: 'Marie Marchand-Arvier', flag: '🇫🇷', d: 2004, p: 2012, r: 2015, SL: 54, GS: 68, SG: 87, DH: 89, AC: 72 },
+      { name: 'Ingrid Jacquemod', flag: '🇫🇷', d: 1996, p: 2009, r: 2011, SL: 52, GS: 76, SG: 86, DH: 88, AC: 62 },
+      { name: 'Andrea Fischbacher', flag: '🇦🇹', d: 2004, p: 2010, r: 2015, SL: 54, GS: 78, SG: 89, DH: 89, AC: 66 },
+      { name: 'Nadia Styger', flag: '🇨🇭', d: 1999, p: 2008, r: 2011, SL: 52, GS: 72, SG: 88, DH: 88, AC: 60 },
+      { name: 'Ana Jelušić', flag: '🇭🇷', d: 2002, p: 2007, r: 2011, SL: 88, GS: 74, SG: 54, DH: 50, AC: 58 },
+      { name: 'Nika Fleiss', flag: '🇭🇷', d: 2001, p: 2006, r: 2010, SL: 85, GS: 70, SG: 54, DH: 50, AC: 58 },
+      { name: 'Viktoria Rebensburg', flag: '🇩🇪', d: 2006, p: 2018, r: 2020, SL: 62, GS: 94, SG: 90, DH: 88, AC: 70 },
+      { name: 'Anna Veith (Fenninger)', flag: '🇦🇹', d: 2006, p: 2015, r: 2020, SL: 66, GS: 95, SG: 94, DH: 90, AC: 90 },
+      { name: 'Lara Gut-Behrami', flag: '🇨🇭', d: 2007, p: 2024, r: 2026, SL: 62, GS: 93, SG: 96, DH: 93, AC: 82 },
+      { name: 'Tessa Worley', flag: '🇫🇷', d: 2006, p: 2017, r: 2023, SL: 66, GS: 94, SG: 76, DH: 58, AC: 64 },
+      { name: 'Tina Weirather', flag: '🇱🇮', d: 2005, p: 2017, r: 2020, SL: 58, GS: 86, SG: 93, DH: 91, AC: 72 },
+      { name: 'Federica Brignone', flag: '🇮🇹', d: 2007, p: 2025, r: 2026, SL: 74, GS: 95, SG: 94, DH: 90, AC: 92 },
+      { name: 'Ilka Štuhec', flag: '🇸🇮', d: 2007, p: 2017, r: 2026, SL: 56, GS: 68, SG: 90, DH: 93, AC: 86 },
+      { name: 'Frida Hansdotter', flag: '🇸🇪', d: 2004, p: 2016, r: 2019, SL: 93, GS: 82, SG: 55, DH: 52, AC: 62 },
+      { name: 'Mikaela Shiffrin', flag: '🇺🇸', d: 2011, p: 2019, r: 2026, SL: 97, GS: 95, SG: 91, DH: 86, AC: 94 },
+      { name: 'Sofia Goggia', flag: '🇮🇹', d: 2011, p: 2023, r: 2026, SL: 56, GS: 82, SG: 93, DH: 96, AC: 78 },
+      { name: 'Wendy Holdener', flag: '🇨🇭', d: 2010, p: 2019, r: 2026, SL: 93, GS: 82, SG: 68, DH: 62, AC: 94 },
+      { name: 'Petra Vlhová', flag: '🇸🇰', d: 2012, p: 2021, r: 2026, SL: 95, GS: 93, SG: 78, DH: 72, AC: 90 },
+      { name: 'Marta Bassino', flag: '🇮🇹', d: 2014, p: 2021, r: 2026, SL: 68, GS: 93, SG: 86, DH: 76, AC: 82 },
+      { name: 'Corinne Suter', flag: '🇨🇭', d: 2011, p: 2022, r: 2026, SL: 55, GS: 72, SG: 92, DH: 94, AC: 68 },
+      { name: 'Michelle Gisin', flag: '🇨🇭', d: 2012, p: 2021, r: 2026, SL: 88, GS: 84, SG: 85, DH: 86, AC: 94 },
+      { name: 'Sara Hector', flag: '🇸🇪', d: 2009, p: 2022, r: 2026, SL: 80, GS: 94, SG: 68, DH: 58, AC: 66 },
+      { name: 'Ragnhild Mowinckel', flag: '🇳🇴', d: 2012, p: 2022, r: 2024, SL: 66, GS: 89, SG: 91, DH: 88, AC: 86 },
+      { name: 'Katharina Liensberger', flag: '🇦🇹', d: 2016, p: 2021, r: 2026, SL: 92, GS: 86, SG: 58, DH: 52, AC: 62 },
+      { name: 'Ester Ledecká', flag: '🇨🇿', d: 2016, p: 2022, r: 2026, SL: 54, GS: 68, SG: 91, DH: 91, AC: 72 },
+      { name: 'Cornelia Hütter', flag: '🇦🇹', d: 2011, p: 2024, r: 2026, SL: 54, GS: 66, SG: 92, DH: 93, AC: 68 },
+      { name: 'Mirjam Puchner', flag: '🇦🇹', d: 2013, p: 2022, r: 2026, SL: 52, GS: 62, SG: 89, DH: 91, AC: 62 },
+      { name: 'Stephanie Venier', flag: '🇦🇹', d: 2013, p: 2025, r: 2026, SL: 52, GS: 64, SG: 91, DH: 92, AC: 62 },
+      { name: 'Kajsa Vickhoff Lie', flag: '🇳🇴', d: 2017, p: 2024, r: 2026, SL: 55, GS: 68, SG: 91, DH: 90, AC: 70 },
+      { name: 'Alice Robinson', flag: '🇳🇿', d: 2018, p: 2025, r: 2026, SL: 62, GS: 93, SG: 84, DH: 68, AC: 66 },
+      { name: 'Zrinka Ljutić', flag: '🇭🇷', d: 2020, p: 2025, r: 2026, SL: 93, GS: 90, SG: 64, DH: 54, AC: 62 },
+      { name: 'Leona Popović', flag: '🇭🇷', d: 2015, p: 2023, r: 2026, SL: 88, GS: 76, SG: 58, DH: 52, AC: 62 },
+      { name: 'Camille Rast', flag: '🇨🇭', d: 2017, p: 2025, r: 2026, SL: 92, GS: 88, SG: 60, DH: 54, AC: 62 },
+      { name: 'Lara Colturi', flag: '🇦🇱', d: 2022, p: 2026, r: 2026, SL: 89, GS: 90, SG: 68, DH: 58, AC: 64 },
+      { name: 'Lena Dürr', flag: '🇩🇪', d: 2008, p: 2024, r: 2026, SL: 91, GS: 80, SG: 58, DH: 52, AC: 62 },
+      { name: 'Anna Swenn-Larsson', flag: '🇸🇪', d: 2010, p: 2024, r: 2026, SL: 91, GS: 74, SG: 54, DH: 50, AC: 58 },
+      { name: 'Paula Moltzan', flag: '🇺🇸', d: 2012, p: 2025, r: 2026, SL: 89, GS: 86, SG: 58, DH: 52, AC: 60 },
+      { name: 'Breezy Johnson', flag: '🇺🇸', d: 2015, p: 2025, r: 2026, SL: 52, GS: 60, SG: 86, DH: 92, AC: 62 },
+      { name: 'Lauren Macuga', flag: '🇺🇸', d: 2021, p: 2025, r: 2026, SL: 52, GS: 62, SG: 89, DH: 89, AC: 64 },
+      { name: 'Kira Weidle-Winkelmann', flag: '🇩🇪', d: 2016, p: 2024, r: 2026, SL: 52, GS: 62, SG: 86, DH: 90, AC: 62 },
+      { name: 'Elena Curtoni', flag: '🇮🇹', d: 2009, p: 2023, r: 2026, SL: 58, GS: 78, SG: 91, DH: 90, AC: 76 },
+      { name: 'Laura Pirovano', flag: '🇮🇹', d: 2015, p: 2025, r: 2026, SL: 54, GS: 72, SG: 86, DH: 89, AC: 64 },
+      { name: 'Emma Aicher', flag: '🇩🇪', d: 2021, p: 2026, r: 2026, SL: 85, GS: 82, SG: 88, DH: 89, AC: 88 },
+      { name: 'Mina Fürst Holtmann', flag: '🇳🇴', d: 2015, p: 2024, r: 2026, SL: 86, GS: 86, SG: 62, DH: 54, AC: 62 },
+      { name: 'Thea Louise Stjernesund', flag: '🇳🇴', d: 2018, p: 2025, r: 2026, SL: 82, GS: 89, SG: 64, DH: 54, AC: 62 },
+      { name: 'Valérie Grenier', flag: '🇨🇦', d: 2014, p: 2024, r: 2026, SL: 58, GS: 89, SG: 85, DH: 82, AC: 70 },
+      { name: 'Laurence St-Germain', flag: '🇨🇦', d: 2015, p: 2023, r: 2026, SL: 89, GS: 70, SG: 54, DH: 50, AC: 56 },
+      { name: 'Andreja Slokar', flag: '🇸🇮', d: 2018, p: 2022, r: 2026, SL: 89, GS: 80, SG: 56, DH: 52, AC: 58 },
+      { name: 'Ana Bucik Jogan', flag: '🇸🇮', d: 2010, p: 2023, r: 2026, SL: 87, GS: 82, SG: 58, DH: 52, AC: 62 },
+      { name: 'Maryna Gąsienica-Daniel', flag: '🇵🇱', d: 2011, p: 2022, r: 2026, SL: 62, GS: 88, SG: 72, DH: 58, AC: 64 },
+      { name: 'Romane Miradoli', flag: '🇫🇷', d: 2012, p: 2024, r: 2026, SL: 56, GS: 76, SG: 89, DH: 87, AC: 74 },
+      { name: 'Laura Gauché', flag: '🇫🇷', d: 2014, p: 2024, r: 2026, SL: 54, GS: 66, SG: 86, DH: 87, AC: 68 },
+      { name: 'Joana Hählen', flag: '🇨🇭', d: 2013, p: 2023, r: 2026, SL: 54, GS: 64, SG: 87, DH: 89, AC: 66 },
+      { name: 'Jasmine Flury', flag: '🇨🇭', d: 2011, p: 2023, r: 2026, SL: 54, GS: 66, SG: 88, DH: 91, AC: 66 },
+      { name: 'Priska Ming-Nufer', flag: '🇨🇭', d: 2011, p: 2022, r: 2026, SL: 54, GS: 62, SG: 85, DH: 88, AC: 68 },
+      { name: 'Nina Ortlieb', flag: '🇦🇹', d: 2013, p: 2023, r: 2026, SL: 52, GS: 62, SG: 88, DH: 90, AC: 62 },
+      { name: 'Ariane Rädler', flag: '🇦🇹', d: 2018, p: 2024, r: 2026, SL: 54, GS: 66, SG: 88, DH: 88, AC: 66 },
+      { name: 'Katharina Truppe', flag: '🇦🇹', d: 2015, p: 2025, r: 2026, SL: 89, GS: 80, SG: 56, DH: 52, AC: 60 },
+      { name: 'Katharina Huber', flag: '🇦🇹', d: 2015, p: 2023, r: 2026, SL: 86, GS: 76, SG: 56, DH: 52, AC: 62 },
+      { name: 'Julia Scheib', flag: '🇦🇹', d: 2018, p: 2025, r: 2026, SL: 62, GS: 90, SG: 74, DH: 60, AC: 62 },
+      { name: 'Stephanie Brunner', flag: '🇦🇹', d: 2012, p: 2019, r: 2026, SL: 72, GS: 88, SG: 68, DH: 58, AC: 66 },
+      { name: 'Ramona Siebenhofer', flag: '🇦🇹', d: 2009, p: 2022, r: 2023, SL: 56, GS: 80, SG: 88, DH: 91, AC: 86 },
+      { name: 'Nicole Schmidhofer', flag: '🇦🇹', d: 2007, p: 2019, r: 2023, SL: 54, GS: 72, SG: 91, DH: 92, AC: 72 },
+      { name: 'Tamara Tippler', flag: '🇦🇹', d: 2011, p: 2022, r: 2024, SL: 52, GS: 64, SG: 90, DH: 88, AC: 62 },
+      { name: 'Ricarda Haaser', flag: '🇦🇹', d: 2013, p: 2023, r: 2026, SL: 66, GS: 85, SG: 80, DH: 68, AC: 86 },
+      { name: 'Bernadette Schild', flag: '🇦🇹', d: 2008, p: 2018, r: 2021, SL: 89, GS: 78, SG: 56, DH: 52, AC: 60 },
+      { name: 'Chiara Costazza', flag: '🇮🇹', d: 2004, p: 2008, r: 2019, SL: 89, GS: 68, SG: 54, DH: 50, AC: 58 },
+      { name: 'Irene Curtoni', flag: '🇮🇹', d: 2007, p: 2018, r: 2021, SL: 89, GS: 84, SG: 58, DH: 52, AC: 62 },
+      { name: 'Johanna Schnarf', flag: '🇮🇹', d: 2005, p: 2018, r: 2020, SL: 56, GS: 72, SG: 88, DH: 89, AC: 82 },
+      { name: 'Verena Stuffer', flag: '🇮🇹', d: 2003, p: 2016, r: 2018, SL: 52, GS: 62, SG: 86, DH: 88, AC: 62 },
+      { name: 'Daniela Merighetti', flag: '🇮🇹', d: 2000, p: 2012, r: 2016, SL: 56, GS: 68, SG: 87, DH: 90, AC: 70 },
+      { name: 'Francesca Marsaglia', flag: '🇮🇹', d: 2008, p: 2020, r: 2022, SL: 56, GS: 78, SG: 88, DH: 88, AC: 76 },
+      { name: 'Marie-Michèle Gagnon', flag: '🇨🇦', d: 2008, p: 2016, r: 2023, SL: 86, GS: 84, SG: 84, DH: 78, AC: 90 },
+      { name: 'Erin Mielzynski', flag: '🇨🇦', d: 2009, p: 2012, r: 2022, SL: 89, GS: 70, SG: 54, DH: 50, AC: 58 },
+      { name: 'Britt Janyk', flag: '🇨🇦', d: 1999, p: 2008, r: 2011, SL: 68, GS: 74, SG: 87, DH: 89, AC: 78 },
+      { name: 'Kelly VanderBeek', flag: '🇨🇦', d: 2001, p: 2008, r: 2013, SL: 56, GS: 72, SG: 88, DH: 88, AC: 66 },
+      { name: 'Laurenne Ross', flag: '🇺🇸', d: 2009, p: 2016, r: 2021, SL: 54, GS: 68, SG: 87, DH: 89, AC: 72 },
+      { name: 'Stacey Cook', flag: '🇺🇸', d: 2004, p: 2013, r: 2018, SL: 52, GS: 60, SG: 84, DH: 89, AC: 62 },
+      { name: 'Resi Stiegler', flag: '🇺🇸', d: 2002, p: 2007, r: 2021, SL: 87, GS: 78, SG: 58, DH: 54, AC: 70 },
+      { name: 'Nina Haver-Løseth', flag: '🇳🇴', d: 2006, p: 2017, r: 2020, SL: 90, GS: 87, SG: 58, DH: 52, AC: 62 },
+      { name: 'Maren Skjøld', flag: '🇳🇴', d: 2014, p: 2018, r: 2020, SL: 86, GS: 72, SG: 56, DH: 52, AC: 66 },
+      { name: 'Eva-Maria Brem', flag: '🇦🇹', d: 2006, p: 2016, r: 2021, SL: 76, GS: 92, SG: 60, DH: 54, AC: 64 },
+      { name: 'Michaela Kirchgasser', flag: '🇦🇹', d: 2001, p: 2012, r: 2018, SL: 89, GS: 86, SG: 68, DH: 60, AC: 91 },
+      { name: 'Jessica Lindell-Vikarby', flag: '🇸🇪', d: 2002, p: 2014, r: 2015, SL: 68, GS: 90, SG: 87, DH: 82, AC: 74 },
+      { name: 'Kajsa Kling', flag: '🇸🇪', d: 2007, p: 2016, r: 2018, SL: 58, GS: 80, SG: 88, DH: 88, AC: 68 },
+      { name: 'Therese Borssén', flag: '🇸🇪', d: 2003, p: 2007, r: 2013, SL: 89, GS: 70, SG: 54, DH: 50, AC: 58 },
+      { name: 'Emelie Wikström', flag: '🇸🇪', d: 2009, p: 2016, r: 2021, SL: 88, GS: 72, SG: 54, DH: 50, AC: 58 },
+      { name: 'Anja Blieninger / Monika Hübner', flag: '🇩🇪', d: 2004, p: 2011, r: 2014, SL: 84, GS: 74, SG: 54, DH: 50, AC: 58 },
+      { name: 'Kathrin Hölzl', flag: '🇩🇪', d: 2001, p: 2010, r: 2013, SL: 78, GS: 92, SG: 58, DH: 52, AC: 60 },
+      { name: 'Christina Geiger', flag: '🇩🇪', d: 2008, p: 2012, r: 2020, SL: 88, GS: 70, SG: 54, DH: 50, AC: 58 },
+      { name: 'Nastasia Noens', flag: '🇫🇷', d: 2006, p: 2016, r: 2023, SL: 88, GS: 70, SG: 54, DH: 50, AC: 58 },
+      { name: 'Marion Rolland', flag: '🇫🇷', d: 2004, p: 2013, r: 2015, SL: 54, GS: 66, SG: 87, DH: 90, AC: 66 },
+      { name: 'Adeline Mugnier', flag: '🇫🇷', d: 2010, p: 2018, r: 2021, SL: 84, GS: 85, SG: 56, DH: 52, AC: 58 },
+      { name: 'Coralie Frasse Sombet', flag: '🇫🇷', d: 2012, p: 2022, r: 2023, SL: 68, GS: 86, SG: 62, DH: 54, AC: 60 },
+      { name: 'Ana Drev', flag: '🇸🇮', d: 2001, p: 2016, r: 2019, SL: 72, GS: 89, SG: 58, DH: 52, AC: 58 },
+      { name: 'Meta Hrovat', flag: '🇸🇮', d: 2015, p: 2021, r: 2022, SL: 84, GS: 90, SG: 58, DH: 52, AC: 60 },
+      { name: 'Maruša Ferk', flag: '🇸🇮', d: 2007, p: 2016, r: 2022, SL: 82, GS: 72, SG: 76, DH: 74, AC: 86 },
+      { name: 'Elvedina Muzaferija', flag: '🇧🇦', d: 2017, p: 2024, r: 2026, SL: 54, GS: 62, SG: 83, DH: 85, AC: 66 },
+      { name: 'Nevena Ignjatović', flag: '🇷🇸', d: 2007, p: 2018, r: 2023, SL: 80, GS: 70, SG: 62, DH: 58, AC: 82 }
+    ];
+
+    const LEGENDS_HOF = [
+      { name: 'Janica Kostelić', flag: '🇭🇷', wins: { SL: 20, GS: 2, SG: 1, DH: 1, AC: 6 }, globes: { overall: 3, SL: 3, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 4, s: 2, b: 0 }, sp: { g: 5, s: 0, b: 0 } },
+      { name: 'Annemarie Moser-Pröll', flag: '🇦🇹', wins: { SL: 3, GS: 16, SG: 0, DH: 36, AC: 7 }, globes: { overall: 6, SL: 0, GS: 3, SG: 0, DH: 7, AC: 0 }, zoi: { g: 1, s: 2, b: 0 }, sp: { g: 5, s: 2, b: 2 } },
+      { name: 'Vreni Schneider', flag: '🇨🇭', wins: { SL: 34, GS: 20, SG: 0, DH: 0, AC: 1 }, globes: { overall: 3, SL: 6, GS: 5, SG: 0, DH: 0, AC: 0 }, zoi: { g: 3, s: 1, b: 1 }, sp: { g: 3, s: 2, b: 1 } },
+      { name: 'Katja Seizinger', flag: '🇩🇪', wins: { SL: 0, GS: 4, SG: 16, DH: 16, AC: 0 }, globes: { overall: 2, SL: 0, GS: 0, SG: 5, DH: 4, AC: 0 }, zoi: { g: 3, s: 0, b: 2 }, sp: { g: 1, s: 2, b: 1 } },
+      { name: 'Pernilla Wiberg', flag: '🇸🇪', wins: { SL: 14, GS: 2, SG: 3, DH: 2, AC: 3 }, globes: { overall: 1, SL: 1, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 2, s: 1, b: 0 }, sp: { g: 4, s: 1, b: 1 } },
+      { name: 'Petra Kronberger', flag: '🇦🇹', wins: { SL: 3, GS: 3, SG: 2, DH: 6, AC: 2 }, globes: { overall: 3, SL: 1, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 2, s: 0, b: 0 }, sp: { g: 1, s: 0, b: 0 } },
+      { name: 'Hanni Wenzel', flag: '🇱🇮', wins: { SL: 11, GS: 12, SG: 0, DH: 2, AC: 8 }, globes: { overall: 2, SL: 1, GS: 2, SG: 0, DH: 0, AC: 0 }, zoi: { g: 2, s: 1, b: 1 }, sp: { g: 4, s: 3, b: 2 } },
+      { name: 'Michaela Dorfmeister', flag: '🇦🇹', wins: { SL: 0, GS: 8, SG: 10, DH: 7, AC: 0 }, globes: { overall: 1, SL: 0, GS: 1, SG: 2, DH: 2, AC: 0 }, zoi: { g: 2, s: 1, b: 0 }, sp: { g: 2, s: 1, b: 1 } },
+      { name: 'Deborah Compagnoni', flag: '🇮🇹', wins: { SL: 1, GS: 13, SG: 2, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 1, SG: 0, DH: 0, AC: 0 }, zoi: { g: 3, s: 1, b: 0 }, sp: { g: 3, s: 0, b: 0 } }
+    ];
+
+    let state = null;
+    let ui = { mainTab: 'career', careerSub: 'overview', standingsSub: 'overall', hofCat: 'wins_all', theme: localStorage.getItem('fis_theme_w') || 'dark', subTabScroll: 0 };
+    let liveRace = null;
+
+    function getSponsorObj(id) { return SPONSORS.find(s => s.id === id) || null; }
+    function getEffectiveStat(skier, disc, isPlayer = false) {
+      let base = skier[disc] || 60;
+      if (isPlayer && skier.sponsor) {
+        const sp = getSponsorObj(skier.sponsor);
+        if (sp && sp.bonus[disc]) base += sp.bonus[disc];
+      }
+      return base;
+    }
+    function getSeasonLabel(startYear) { return `${startYear}/${String(startYear + 1).slice(-2)}`; }
+    function addDiaryEntry(text) {
+      if (state.retired && !text.includes('mirovinu')) return;
+      state.player.diary.push({ age: state.player.age, season: getSeasonLabel(state.seasonYear), text });
+    }
+
+    function buildEraCalendar(seasonStartYear) {
+      const endYear = seasonStartYear + 1;
+      const acOn = isAcActive(seasonStartYear);
+      const races = [
+        { venue: 'Sölden', flag: '🇦🇹', disc: 'GS', major: null, isFinale: false },
+        { venue: 'Levi', flag: '🇫🇮', disc: 'SL', major: null, isFinale: false },
+        { venue: 'Killington / Aspen', flag: '🇺🇸', disc: 'GS', major: null, isFinale: false },
+        { venue: 'Killington / Aspen', flag: '🇺🇸', disc: 'SL', major: null, isFinale: false },
+        { venue: 'Lake Louise', flag: '🇨🇦', disc: 'DH', major: null, isFinale: false },
+        { venue: 'Lake Louise', flag: '🇨🇦', disc: 'DH', major: null, isFinale: false },
+        { venue: 'Lake Louise', flag: '🇨🇦', disc: 'SG', major: null, isFinale: false },
+        { venue: 'St. Moritz', flag: '🇨🇭', disc: 'SG', major: null, isFinale: false },
+        { venue: 'St. Moritz', flag: '🇨🇭', disc: 'DH', major: null, isFinale: false },
+        { venue: "Val d'Isère", flag: '🇫🇷', disc: 'DH', major: null, isFinale: false },
+        { venue: "Val d'Isère", flag: '🇫🇷', disc: 'SG', major: null, isFinale: false },
+        { venue: 'Courchevel', flag: '🇫🇷', disc: 'GS', major: null, isFinale: false },
+        { venue: 'Semmering', flag: '🇦🇹', disc: 'GS', major: null, isFinale: false },
+        { venue: 'Semmering', flag: '🇦🇹', disc: 'SL', major: null, isFinale: false }
+      ];
+      if (seasonStartYear <= 2022) races.push({ venue: 'Zagreb (Sljeme)', flag: '🇭🇷', disc: 'SL', major: null, isFinale: false });
+      races.push(
+        { venue: 'Kranjska Gora / Maribor', flag: '🇸🇮', disc: 'GS', major: null, isFinale: false },
+        { venue: 'Kranjska Gora / Maribor', flag: '🇸🇮', disc: 'SL', major: null, isFinale: false }
+      );
+      if (acOn) races.push({ venue: 'Zauchensee / St. Anton', flag: '🇦🇹', disc: 'AC', major: null, isFinale: false });
+      races.push(
+        { venue: 'Flachau', flag: '🇦🇹', disc: 'SL', major: null, isFinale: false },
+        { venue: "Cortina d'Ampezzo", flag: '🇮🇹', disc: 'DH', major: null, isFinale: false },
+        { venue: "Cortina d'Ampezzo", flag: '🇮🇹', disc: 'DH', major: null, isFinale: false },
+        { venue: "Cortina d'Ampezzo", flag: '🇮🇹', disc: 'SG', major: null, isFinale: false },
+        { venue: 'Kronplatz', flag: '🇮🇹', disc: 'GS', major: null, isFinale: false }
+      );
+      if (acOn && seasonStartYear <= 2015) races.push({ venue: 'Tarvisio / St. Moritz', flag: '🇮🇹', disc: 'AC', major: null, isFinale: false });
+      races.push(
+        { venue: 'Garmisch-Partenkirchen', flag: '🇩🇪', disc: 'DH', major: null, isFinale: false },
+        { venue: 'Garmisch-Partenkirchen', flag: '🇩🇪', disc: 'SG', major: null, isFinale: false }
+      );
+      if (acOn) races.push({ venue: 'Crans-Montana', flag: '🇨🇭', disc: 'AC', major: null, isFinale: false });
+      races.push(
+        { venue: 'Crans-Montana', flag: '🇨🇭', disc: 'DH', major: null, isFinale: false },
+        { venue: 'Kvitfjell / Val di Fassa', flag: '🇳🇴', disc: 'SG', major: null, isFinale: false },
+        { venue: 'Åre', flag: '🇸🇪', disc: 'GS', major: null, isFinale: false },
+        { venue: 'Åre', flag: '🇸🇪', disc: 'SL', major: null, isFinale: false }
+      );
+      const maj = MAJOR_EVENTS[endYear];
+      if (maj) {
+        const majDiscs = endYear <= 2022 ? ['DH', 'SG', 'AC', 'GS', 'SL'] : ['DH', 'SG', 'GS', 'SL'];
+        const majorRaces = majDiscs.map(d => ({ venue: maj.host, flag: maj.flag, disc: d, major: maj.type, isFinale: false }));
+        races.splice(21, 0, ...majorRaces);
+      }
+      const fin = FINALS_BY_YEAR[endYear] || { venue: 'Lenzerheide', flag: '🇨🇭' };
+      ['DH', 'SG', 'GS', 'SL'].forEach(d => races.push({ venue: `${fin.venue} (Finale)`, flag: fin.flag, disc: d, major: null, isFinale: true }));
+      return races.map((r, i) => ({ id: i + 1, ...r, done: false, results: null }));
+    }
+
+    function getHistoricalRating(baseVal, year, d, p, r) {
+      if (year < d || year > r) return baseVal;
+      if (year === p) return baseVal;
+      if (year < p) return Math.max(58, Math.round(baseVal - Math.min(14, (p - year) * 1.9)));
+      return Math.max(60, Math.round(baseVal - Math.min(12, (year - p) * 1.6)));
+    }
+    function pickRivalActiveDiscs(rival) {
+      return { SL: rival.SL >= 68, GS: rival.GS >= 68, SG: rival.SG >= 66, DH: rival.DH >= 66, AC: rival.AC >= 66 };
+    }
+    function makeHistoricalRival(h, seasonYear, idx) {
+      const SL = getHistoricalRating(h.SL, seasonYear, h.d, h.p, h.r);
+      const GS = getHistoricalRating(h.GS, seasonYear, h.d, h.p, h.r);
+      const SG = getHistoricalRating(h.SG, seasonYear, h.d, h.p, h.r);
+      const DH = getHistoricalRating(h.DH, seasonYear, h.d, h.p, h.r);
+      const AC = getHistoricalRating(h.AC, seasonYear, h.d, h.p, h.r);
+      const riv = {
+        id: 'h_' + idx + '_' + h.name.replace(/\s+/g, '_'), name: h.name, flag: h.flag,
+        age: Math.max(18, 22 + (seasonYear - h.d)), debutYear: h.d, peakYear: h.p, retireYear: h.r,
+        base: { SL: h.SL, GS: h.GS, SG: h.SG, DH: h.DH, AC: h.AC }, SL, GS, SG, DH, AC,
+        wins: h.wins ? { ...h.wins } : { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+        globes: h.globes ? { ...h.globes } : { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+        zoi: h.zoi ? { ...h.zoi } : { g: 0, s: 0, b: 0 },
+        sp: h.sp ? { ...h.sp } : { g: 0, s: 0, b: 0 },
+        pts: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+        wcsl: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+        seasonWins: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+        retired: false, isHistorical: true
+      };
+      riv.activeDiscs = pickRivalActiveDiscs(riv);
+      ALL_DISCS.forEach(d => { riv.wcsl[d] = riv.activeDiscs[d] ? Math.max(0, Math.round(Math.pow(Math.max(0, riv[d] - 72), 2) * 1.15)) : 0; });
+      return riv;
+    }
+
+    function createFillerRival(idx, activeNames) {
+      const c = RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)];
+      let name = '';
+      for (let t = 0; t < 15; t++) {
+        name = `${c.first[Math.floor(Math.random() * c.first.length)]} ${c.last[Math.floor(Math.random() * c.last.length)]}`;
+        if (!activeNames.has(name)) break;
+      }
+      activeNames.add(name);
+      const style = Math.random();
+      let SL = 55, GS = 56, SG = 55, DH = 53, AC = 56;
+      if (style < 0.4) { SL = 70 + Math.floor(Math.random() * 10); GS = 68 + Math.floor(Math.random() * 10); AC = 64 + Math.floor(Math.random() * 10); }
+      else if (style < 0.8) { SG = 68 + Math.floor(Math.random() * 10); DH = 68 + Math.floor(Math.random() * 10); AC = 62 + Math.floor(Math.random() * 10); }
+      else { SL = 66 + Math.floor(Math.random() * 9); GS = 66 + Math.floor(Math.random() * 9); SG = 66 + Math.floor(Math.random() * 9); DH = 66 + Math.floor(Math.random() * 9); AC = 68 + Math.floor(Math.random() * 9); }
+      const r = {
+        id: 'f_' + Date.now() + '_' + idx, name, flag: c.flag, age: 19 + Math.floor(Math.random() * 8),
+        SL, GS, SG, DH, AC,
+        wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+        globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+        zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 },
+        pts: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+        wcsl: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+        seasonWins: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+        retired: false, isHistorical: false
+      };
+      r.activeDiscs = pickRivalActiveDiscs(r);
+      return r;
+    }
+
+    function createInitialState(name, countryObj, stats) {
+      const rivals = [];
+      const activeNames = new Set([name.trim() || 'Nova Skijašica']);
+      HISTORICAL_DB.forEach((h, idx) => {
+        if (h.d <= START_YEAR && h.r >= START_YEAR) {
+          rivals.push(makeHistoricalRival(h, START_YEAR, idx));
+          activeNames.add(h.name);
+        }
+      });
+      while (rivals.length < 155) rivals.push(createFillerRival(rivals.length, activeNames));
+      return {
+        seasonYear: START_YEAR, retired: false, retiredAge: null, pendingCalendarSetup: false,
+        player: {
+          name: name.trim() || 'Nova Skijašica', flag: countryObj.flag, countryName: countryObj.name, age: 17,
+          SL: stats.SL, GS: stats.GS, SG: stats.SG, DH: stats.DH, AC: stats.AC,
+          trainingPts: 0, active: { SL: true, GS: true, SG: true, DH: true, AC: true }, sponsor: null,
+          pts: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+          wcsl: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+          seasonWins: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+          wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+          podiums: { p1: 0, p2: 0, p3: 0 },
+          podiumsByDisc: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+          podiumList: [], winList: [],
+          racesStarts: 0, seasonStarts: 0,
+          careerBest: { SL: null, GS: null, SG: null, DH: null, AC: null },
+          firstPointsDone: false, firstWinInfo: null, firstPodiumInfo: null,
+          globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+          globeYears: { overall: [], SL: [], GS: [], SG: [], DH: [], AC: [] },
+          globeTrophies: [], zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 },
+          majorMedals: [], majorHistory: [], seasonHistory: [], diary: []
+        },
+        rivals, retiredRivals: [], calendar: buildEraCalendar(START_YEAR), lastRaceId: null
+      };
+    }
+
+    function toggleTheme() { ui.theme = ui.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('fis_theme_w', ui.theme); applyTheme(); }
+    function applyTheme() {
+      if (ui.theme === 'light') { document.body.classList.add('light'); document.getElementById('themeBtn').textContent = '🌙 Dark'; }
+      else { document.body.classList.remove('light'); document.getElementById('themeBtn').textContent = '☀️ Light'; }
+    }
+    function setMainTab(tab) {
+      ui.mainTab = tab; ui.subTabScroll = 0;
+      document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+      render();
+    }
+    function setCareerSub(sub) { const el = document.querySelector('.sub-tabs'); if (el) ui.subTabScroll = el.scrollLeft; ui.careerSub = sub; render(); const n = document.querySelector('.sub-tabs'); if (n && typeof ui.subTabScroll === 'number') n.scrollLeft = ui.subTabScroll; }
+    function setStandingsSub(sub) { const el = document.querySelector('.sub-tabs'); if (el) ui.subTabScroll = el.scrollLeft; ui.standingsSub = sub; render(); const n = document.querySelector('.sub-tabs'); if (n && typeof ui.subTabScroll === 'number') n.scrollLeft = ui.subTabScroll; }
+    function setHofCat(cat) { ui.hofCat = cat; render(); }
+
+    function spendTrainingPoint(disc) {
+      if (state.retired || state.player.trainingPts <= 0 || state.player[disc] >= 97) return;
+      state.player[disc] += 1; state.player.trainingPts -= 1; saveState(); render();
+    }
+    function toggleDiscipline(disc) {
+      if (state.retired || (disc === 'AC' && !isAcActive(state.seasonYear))) return;
+      const count = getActiveDiscsForYear(state.seasonYear).filter(d => state.player.active[d]).length;
+      if (state.player.active[disc] && count <= 1) { alert('Moraš imati barem jednu aktivnu disciplinu!'); return; }
+      state.player.active[disc] = !state.player.active[disc]; saveState(); render();
+    }
+    function signSponsor() {
+      if (state.player.sponsor) return;
+      const sel = document.getElementById('sponsorSelect');
+      if (!sel || !sel.value) return;
+      state.player.sponsor = sel.value; saveState(); render();
+    }
+
+    function getWorkloadModifier(activeCount, progressRatio) {
+      if (activeCount <= 1) return { ratingMod: +1.5, dnfChance: 0.04, label: 'Potpuni fokus (+forma, minimalan rizik)' };
+      if (activeCount === 2) return { ratingMod: +0.4, dnfChance: 0.05, label: 'Optimalna svježina' };
+      if (activeCount === 3) {
+        const late = progressRatio > 0.60 ? -(progressRatio - 0.60) * 2.0 : 0;
+        return { ratingMod: late, dnfChance: 0.06, label: 'Umjereno opterećenje' };
+      }
+      const late = progressRatio > 0.45 ? -(progressRatio - 0.45) * 4.5 : 0;
+      return { ratingMod: late, dnfChance: 0.075 + (progressRatio > 0.45 ? 0.03 : 0), label: 'Visoko opterećenje (sve aktivne discipline)' };
+    }
+
+    function canPlayerEnterRace(race) {
+      if (state.retired) return false;
+      const disc = race.disc;
+      if (disc === 'AC' && !isAcActive(state.seasonYear) && !race.major) return false;
+      if (!state.player.active[disc]) return false;
+      if (race.isFinale || race.venue.includes('(Finale)')) {
+        const top25Ids = new Set(buildStandingsList(disc).slice(0, 25).filter(x => x.pts > 0).map(x => x.id));
+        return top25Ids.has('player') || state.player.pts.overall >= 500;
+      }
+      return true;
+    }
+
+    function getNextRace() { return state.calendar.find(r => !r.done) || null; }
+    function getNextPlayerRace() { return state.retired ? getNextRace() : (state.calendar.find(r => !r.done && canPlayerEnterRace(r)) || null); }
+
+    function assignFisBibs(starters, disc) {
+      starters.sort((a, b) => (b.seasonPts - a.seasonPts) || (b.wcsl - a.wcsl) || (b.rating - a.rating));
+      const shuffle = arr => arr.sort(() => Math.random() - 0.5);
+      let ordered = [];
+      if (disc === 'SL' || disc === 'GS') {
+        ordered = [...shuffle(starters.slice(0, 7)), ...shuffle(starters.slice(7, 15)), ...starters.slice(15)];
+      } else {
+        const top10 = shuffle(starters.slice(0, 10));
+        const mid10 = shuffle(starters.slice(10, 20));
+        const first20 = [];
+        for (let i = 0; i < 5; i++) if (mid10[i]) first20.push(mid10[i]);
+        top10.forEach(x => first20.push(x));
+        for (let i = 5; i < 10; i++) if (mid10[i]) first20.push(mid10[i]);
+        ordered = [...first20, ...starters.slice(20)];
+      }
+      ordered.forEach((s, i) => { s.bib = i + 1; });
+      return ordered;
+    }
+
+    function buildStartersForRace(race, raceIndex, totalRaces) {
+      const disc = race.disc;
+      const isFinale = Boolean(race.isFinale || race.venue.includes('(Finale)'));
+      const progressRatio = totalRaces > 1 ? raceIndex / (totalRaces - 1) : 0;
+      let starters = [];
+      state.rivals.forEach(r => {
+        if (r.retired || !r.activeDiscs[disc]) return;
+        const rCount = getActiveDiscsForYear(state.seasonYear).filter(d => r.activeDiscs[d]).length || 2;
+        const mod = getWorkloadModifier(rCount, progressRatio);
+        starters.push({
+          id: r.id, name: r.name, flag: r.flag, isPlayer: false,
+          seasonPts: r.pts[disc] || 0, overallPts: r.pts.overall || 0, wcsl: r.wcsl[disc] || 0,
+          rating: getEffectiveStat(r, disc, false) + mod.ratingMod, dnfChance: mod.dnfChance
+        });
+      });
+      if (!state.retired && state.player.active[disc]) {
+        const pCount = getActiveDiscsForYear(state.seasonYear).filter(d => state.player.active[d]).length || 1;
+        const pMod = getWorkloadModifier(pCount, progressRatio);
+        starters.push({
+          id: 'player', name: state.player.name, flag: state.player.flag, isPlayer: true,
+          seasonPts: state.player.pts[disc] || 0, overallPts: state.player.pts.overall || 0, wcsl: state.player.wcsl[disc] || 0,
+          rating: getEffectiveStat(state.player, disc, true) + pMod.ratingMod, dnfChance: pMod.dnfChance
+        });
+      }
+      if (isFinale) {
+        const byPts = [...starters].sort((a, b) => b.seasonPts - a.seasonPts || b.wcsl - a.wcsl);
+        const top25 = new Set(byPts.slice(0, 25).filter(x => x.seasonPts > 0).map(x => x.id));
+        starters = starters.filter(s => top25.has(s.id) || s.overallPts >= 500);
+      }
+      return assignFisBibs(starters, disc);
+    }
+
+    function simOneSkierRun(skier, disc, runNum, tactic = 'normal') {
+      const baseTime = disc === 'DH' ? 112.0 : disc === 'SG' ? 78.0 : (disc === 'AC' ? (runNum === 1 ? 82.0 : 52.0) : (disc === 'GS' ? 71.0 : 54.0));
+      let tacTime = 0, tacDnf = 0;
+      if (tactic === 'risk') { tacTime = -0.75; tacDnf = 0.045; }
+      else if (tactic === 'safe') { tacTime = +0.60; tacDnf = -0.04; }
+      const totalDnf = Math.max(0.01, Math.min(0.14, (skier.dnfChance * 0.65) + tacDnf + (skier.bib > 30 ? 0.008 : 0)));
+      if (Math.random() < totalDnf) return { dnf: true, time: null, dnfSector: 1 + Math.floor(Math.random() * 3), splits: null };
+      const bibPenalty = Math.min(1.1, (skier.bib - 1) * 0.015);
+      const skillGap = (96 - skier.rating) * (isTwoRunDisc(disc) ? 0.14 : 0.22);
+      const swing = (Math.random() - 0.48) * (isTwoRunDisc(disc) ? 1.8 : 2.6);
+      const total = baseTime + Math.max(-0.5, skillGap + bibPenalty + swing + tacTime);
+      return { dnf: false, time: total, splits: [total * 0.32 + (Math.random() - 0.5) * 0.18, total * 0.65 + (Math.random() - 0.5) * 0.22, total * 0.86 + (Math.random() - 0.5) * 0.14, total] };
+    }
+
+    function commitRaceResults(race, allRows) {
+      const disc = race.disc;
+      const isFinale = Boolean(race.isFinale || race.venue.includes('(Finale)'));
+      const maxScoringPos = isFinale ? 15 : 30;
+      const finished = allRows.filter(x => !x.dnf).sort((a, b) => a.totalTime - b.totalTime);
+      const dnfs = allRows.filter(x => x.dnf);
+      const leaderTimeRounded = finished.length ? Number(finished[0].totalTime.toFixed(2)) : 0;
+      let curRank = 1;
+      finished.forEach((f, idx) => {
+        const fRounded = Number(f.totalTime.toFixed(2));
+        const prev = idx > 0 ? finished[idx - 1] : null;
+        if (prev && fRounded === Number(prev.totalTime.toFixed(2))) f.rank = prev.rank;
+        else { curRank = idx + 1; f.rank = curRank; }
+        const _m = Math.floor(fRounded / 60);
+        const _s = (fRounded % 60).toFixed(2).padStart(5, '0');
+        f.gap = f.rank === 1 ? (_m > 0 ? `${_m}:${_s}` : `${_s}`) : '+' + (fRounded - leaderTimeRounded).toFixed(2);
+        f.pts = (!race.major && f.rank <= maxScoringPos) ? WC_POINTS[f.rank - 1] : 0;
+      });
+      dnfs.forEach(d => { d.rank = null; d.gap = 'DNF'; d.pts = 0; });
+
+      const finalRows = [...finished, ...dnfs];
+      const discRaceCount = Math.max(3, state.calendar.filter(r => !r.major && r.disc === disc).length);
+      const wcslKeep = (discRaceCount - 1) / discRaceCount;
+
+      finalRows.forEach(res => {
+        if (!race.major) {
+          if (res.isPlayer) state.player.wcsl[disc] = Math.round((state.player.wcsl[disc] || 0) * wcslKeep + res.pts);
+          else {
+            const riv = state.rivals.find(r => r.id === res.id);
+            if (riv) riv.wcsl[disc] = Math.round((riv.wcsl[disc] || 0) * wcslKeep + res.pts);
+          }
+        }
+        if (res.isPlayer) {
+          if (state.player.racesStarts === 0) addDiaryEntry(`Debi u Svjetskom kupu (${race.venue} — ${disc})!`);
+          state.player.racesStarts += 1; state.player.seasonStarts += 1;
+          if (race.major) {
+            state.player.majorHistory.unshift({ year: state.seasonYear + 1, type: race.major, host: race.venue, disc, rank: res.dnf ? 'DNF' : res.rank + '.' });
+            if (!res.dnf && res.rank <= 3) {
+              const target = race.major === 'ZOI' ? state.player.zoi : state.player.sp;
+              const medalName = res.rank === 1 ? '🥇 Zlato' : res.rank === 2 ? '🥈 Srebro' : '🥉 Bronca';
+              if (res.rank === 1) target.g += 1; else if (res.rank === 2) target.s += 1; else target.b += 1;
+              state.player.majorMedals.unshift({ type: race.major, medal: medalName, year: state.seasonYear + 1, host: `${race.flag} ${race.venue}`, disc });
+              addDiaryEntry(`${medalName} na ${race.major} (${race.venue} — ${disc})!`);
+            }
+          } else {
+            if (!res.dnf && res.rank && (!state.player.careerBest[disc] || res.rank < state.player.careerBest[disc])) state.player.careerBest[disc] = res.rank;
+            if (res.pts > 0) {
+              state.player.pts.overall += res.pts; state.player.pts[disc] += res.pts;
+              if (!state.player.firstPointsDone) { state.player.firstPointsDone = true; addDiaryEntry(`Prvi bodovi u Svjetskom kupu (${race.venue} — ${disc}, ${res.rank}. mj.)!`); }
+            }
+            if (!res.dnf && res.rank <= 3) {
+              if (!state.player.firstPodiumInfo) {
+                state.player.firstPodiumInfo = `${race.venue} (${disc}, ${state.seasonYear + 1}. — ${res.rank}. mj.)`;
+                addDiaryEntry(`Prvo postolje u karijeri (${race.venue} — ${disc}, ${res.rank}. mj.)!`);
+              }
+              if (!state.player.podiumsByDisc) state.player.podiumsByDisc = { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
+              state.player.podiumsByDisc[disc] = (state.player.podiumsByDisc[disc] || 0) + 1;
+              if (!state.player.podiumList) state.player.podiumList = [];
+              state.player.podiumList.unshift({ year: state.seasonYear + 1, venue: race.venue, flag: race.flag, disc, rank: res.rank });
+              if (res.rank === 1) {
+                state.player.podiums.p1 += 1; state.player.wins[disc] = (state.player.wins[disc] || 0) + 1;
+                state.player.seasonWins.overall += 1; state.player.seasonWins[disc] = (state.player.seasonWins[disc] || 0) + 1;
+                if (!state.player.winList) state.player.winList = [];
+                state.player.winList.unshift({ year: state.seasonYear + 1, venue: race.venue, flag: race.flag, disc });
+                if (!state.player.firstWinInfo) {
+                  state.player.firstWinInfo = `${race.venue} (${disc}, ${state.seasonYear + 1}.)`;
+                  addDiaryEntry(`🏆 Prva pobjeda u Svjetskom kupu (${race.venue} — ${disc})!`);
+                }
+              } else if (res.rank === 2) state.player.podiums.p2 += 1;
+              else state.player.podiums.p3 += 1;
+            }
+          }
+        } else {
+          const riv = state.rivals.find(r => r.id === res.id);
+          if (!riv) return;
+          if (race.major) {
+            if (!res.dnf && res.rank <= 3) {
+              const target = race.major === 'ZOI' ? riv.zoi : riv.sp;
+              if (res.rank === 1) target.g += 1; else if (res.rank === 2) target.s += 1; else target.b += 1;
+            }
+          } else {
+            if (res.pts > 0) { riv.pts.overall += res.pts; riv.pts[disc] += res.pts; }
+            if (!res.dnf && res.rank === 1) { riv.wins[disc] = (riv.wins[disc] || 0) + 1; riv.seasonWins.overall += 1; riv.seasonWins[disc] = (riv.seasonWins[disc] || 0) + 1; }
+          }
+        }
+      });
+
+      race.done = true;
+      race.results = { startersCount: finalRows.length, rows: finalRows };
+      state.lastRaceId = race.id;
+      saveState();
+    }
+
+    function startLiveRace() {
+      let idx = state.calendar.findIndex(r => !r.done);
+      while (idx !== -1 && !state.retired && !canPlayerEnterRace(state.calendar[idx])) {
+        const r = state.calendar[idx];
+        const starters = buildStartersForRace(r, idx, state.calendar.length);
+        const rows = starters.map(s => {
+          const run1 = simOneSkierRun(s, r.disc, 1, 'normal');
+          if (run1.dnf) return { ...s, dnf: true, totalTime: null };
+          if (isTwoRunDisc(r.disc)) {
+            const run2 = simOneSkierRun(s, r.disc, 2, 'normal');
+            if (run2.dnf) return { ...s, dnf: true, totalTime: null };
+            return { ...s, dnf: false, totalTime: run1.time + run2.time };
+          }
+          return { ...s, dnf: false, totalTime: run1.time };
+        });
+        commitRaceResults(r, rows);
+        idx = state.calendar.findIndex(x => !x.done);
+      }
+      if (idx === -1) { render(); return; }
+      const race = state.calendar[idx];
+      liveRace = {
+        raceId: race.id, weather: WEATHER_LIST[Math.floor(Math.random() * WEATHER_LIST.length)],
+        raceIndex: idx, run: 1, twoRun: isTwoRunDisc(race.disc),
+        starters: buildStartersForRace(race, idx, state.calendar.length),
+        currentIdx: 0, doneRun1: [], doneRun2: [], lastPlayerSplits: null, lastPlayerNote: null,
+        run1Finished: false, raceFinished: false
+      };
+      render();
+    }
+
+    function stepLiveSkier(tactic = 'normal') {
+      if (!liveRace || liveRace.raceFinished) return;
+      const race = state.calendar.find(r => r.id === liveRace.raceId);
+      const s = liveRace.starters[liveRace.currentIdx];
+      if (!s) return;
+      const res = simOneSkierRun(s, race.disc, liveRace.run, s.isPlayer ? tactic : 'normal');
+      const targetArr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
+      if (liveRace.run === 1) targetArr.push({ ...s, dnf: res.dnf, r1Time: res.time, totalTime: res.time, splits: res.splits });
+      else targetArr.push({ ...s, dnf: res.dnf, r2Time: res.time, totalTime: res.dnf ? null : s.r1Time + res.time, splits: res.splits });
+      if (s.isPlayer) {
+        liveRace.lastPlayerSplits = res;
+        liveRace.lastPlayerNote = res.dnf ? `❌ Izlijetanje u ${res.dnfSector}. sektoru (DNF)` : (tactic === 'risk' ? '🔥 Max rizik!' : tactic === 'safe' ? '🛡️ Sigurna vožnja!' : '⚖️ Normalan tempo.');
+      }
+      liveRace.currentIdx += 1;
+      checkLivePhaseTransition(race);
+      render();
+    }
+
+    function simUntilPlayer() {
+      if (!liveRace) return;
+      const race = state.calendar.find(r => r.id === liveRace.raceId);
+      while (liveRace.currentIdx < liveRace.starters.length) {
+        const s = liveRace.starters[liveRace.currentIdx];
+        if (s.isPlayer) break;
+        const res = simOneSkierRun(s, race.disc, liveRace.run, 'normal');
+        const targetArr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
+        if (liveRace.run === 1) targetArr.push({ ...s, dnf: res.dnf, r1Time: res.time, totalTime: res.time, splits: res.splits });
+        else targetArr.push({ ...s, dnf: res.dnf, r2Time: res.time, totalTime: res.dnf ? null : s.r1Time + res.time, splits: res.splits });
+        liveRace.currentIdx += 1;
+      }
+      checkLivePhaseTransition(race);
+      render();
+    }
+
+    function simToEndOfRun() {
+      if (!liveRace) return;
+      const race = state.calendar.find(r => r.id === liveRace.raceId);
+      while (liveRace.currentIdx < liveRace.starters.length) {
+        const s = liveRace.starters[liveRace.currentIdx];
+        const res = simOneSkierRun(s, race.disc, liveRace.run, 'normal');
+        const targetArr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
+        if (liveRace.run === 1) targetArr.push({ ...s, dnf: res.dnf, r1Time: res.time, totalTime: res.time, splits: res.splits });
+        else targetArr.push({ ...s, dnf: res.dnf, r2Time: res.time, totalTime: res.dnf ? null : s.r1Time + res.time, splits: res.splits });
+        liveRace.currentIdx += 1;
+      }
+      checkLivePhaseTransition(race);
+      render();
+    }
+
+    function startRun2() {
+      if (!liveRace || !liveRace.run1Finished) return;
+      const top30 = liveRace.doneRun1.filter(x => !x.dnf).sort((a, b) => a.r1Time - b.r1Time).slice(0, 30).map((x, idx) => ({ ...x, r1Rank: idx + 1 }));
+      liveRace.starters = top30.reverse().map((x, idx) => ({ ...x, r2Bib: idx + 1 }));
+      liveRace.run = 2; liveRace.currentIdx = 0; liveRace.run1Finished = false;
+      liveRace.lastPlayerSplits = null; liveRace.lastPlayerNote = null;
+      render();
+    }
+
+    function checkLivePhaseTransition(race) {
+      if (!liveRace || liveRace.currentIdx < liveRace.starters.length) return;
+      if (liveRace.twoRun && liveRace.run === 1) {
+        const me = liveRace.doneRun1.find(x => x.isPlayer);
+        const qualified = liveRace.doneRun1.filter(x => !x.dnf).sort((a, b) => a.r1Time - b.r1Time).slice(0, 30);
+        const meInTop30 = me && !me.dnf && qualified.some(q => q.isPlayer);
+        if (meInTop30 || state.retired) liveRace.run1Finished = true;
+        else {
+          const run2All = qualified.map(s => { const r2 = simOneSkierRun(s, race.disc, 2, 'normal'); return { ...s, dnf: r2.dnf, totalTime: r2.dnf ? null : s.r1Time + r2.time }; });
+          const outside = liveRace.doneRun1.filter(x => x.dnf || !qualified.some(q => q.id === x.id)).map(x => ({ ...x, dnf: true, totalTime: null }));
+          commitRaceResults(race, [...run2All, ...outside]);
+          liveRace.raceFinished = true;
+        }
+      } else if (liveRace.twoRun && liveRace.run === 2) {
+        const r2Ids = new Set(liveRace.doneRun2.map(x => x.id));
+        const rest = liveRace.doneRun1.filter(x => !r2Ids.has(x.id)).map(x => ({ ...x, dnf: true, totalTime: null }));
+        commitRaceResults(race, [...liveRace.doneRun2, ...rest]);
+        liveRace.raceFinished = true;
+      } else {
+        commitRaceResults(race, liveRace.doneRun1);
+        liveRace.raceFinished = true;
+      }
+    }
+
+    function simulateRestOfSeason() {
+      liveRace = null;
+      const total = state.calendar.length;
+      for (let i = 0; i < total; i++) {
+        if (!state.calendar[i].done) {
+          const r = state.calendar[i];
+          const starters = buildStartersForRace(r, i, total);
+          const rows = starters.map(s => {
+            const r1 = simOneSkierRun(s, r.disc, 1, 'normal');
+            if (r1.dnf) return { ...s, dnf: true, totalTime: null };
+            if (isTwoRunDisc(r.disc)) {
+              const r2 = simOneSkierRun(s, r.disc, 2, 'normal');
+              if (r2.dnf) return { ...s, dnf: true, totalTime: null };
+              return { ...s, dnf: false, totalTime: r1.time + r2.time };
+            }
+            return { ...s, dnf: false, totalTime: r1.time };
+          });
+          commitRaceResults(r, rows);
+        }
+      }
+      saveState(); ui.mainTab = 'race'; render();
+    }
+
+    function finishSeasonAndShowStandings() {
+      simulateRestOfSeason();
+      const endYear = state.seasonYear + 1;
+      const seasonLabel = getSeasonLabel(state.seasonYear);
+      const cats = ['overall', ...getActiveDiscsForYear(state.seasonYear)];
+      const won = [];
+      cats.forEach(cat => {
+        const table = buildStandingsList(cat);
+        if (table.length && table[0].pts > 0) {
+          const champ = table[0];
+          if (champ.isPlayer) {
+            state.player.globes[cat] = (state.player.globes[cat] || 0) + 1;
+            if (!state.player.globeYears[cat]) state.player.globeYears[cat] = [];
+            state.player.globeYears[cat].push(endYear);
+            state.player.globeTrophies.unshift({ trophy: cat === 'overall' ? '🔮 Veliki globus' : '💎 Mali globus', year: endYear, disc: cat === 'overall' ? 'Ukupno' : cat });
+            won.push(cat === 'overall' ? 'Veliki globus' : `Mali (${cat})`);
+            addDiaryEntry(cat === 'overall' ? '🔮 Osvojen Veliki kristalni globus!' : `💎 Osvojen Mali globus (${cat})!`);
+          } else {
+            const riv = state.rivals.find(r => r.id === champ.id);
+            if (riv) riv.globes[cat] = (riv.globes[cat] || 0) + 1;
+          }
+        }
+      });
+      if (!state.retired) {
+        const ov = buildStandingsList('overall');
+        const myIdx = ov.findIndex(x => x.isPlayer);
+        const discRanks = getActiveDiscsForYear(state.seasonYear).map(d => {
+          const dt = buildStandingsList(d);
+          const idx = dt.findIndex(x => x.isPlayer);
+          return (idx !== -1 && dt[idx].pts > 0) ? `${d}: ${idx + 1}.` : null;
+        }).filter(Boolean).join(', ') || 'Bez bodova';
+        state.player.seasonHistory.unshift({
+          season: seasonLabel, age: state.player.age, overallRank: myIdx !== -1 ? `${myIdx + 1}.` : '—',
+          overallPts: state.player.pts.overall, discRanks, wins: state.player.seasonWins.overall, trophies: won.join(', ') || '—'
+        });
+      }
+      state.pendingCalendarSetup = true;
+      saveState(); ui.mainTab = 'standings'; ui.standingsSub = 'overall'; render();
+    }
+
+    function proceedToNextSeasonCalendar() {
+      state.seasonYear += 1;
+      if (!state.retired) {
+        state.player.age += 1;
+        const calcTP = avg => (avg < 70 ? 6 : avg < 75 ? 5 : avg < 80 ? 4 : avg < 85 ? 3 : avg < 90 ? 2 : 1);
+        const pAvg = Math.round(ALL_DISCS.reduce((a, d) => a + (state.player[d] || 60), 0) / ALL_DISCS.length);
+        if (state.player.age <= 30) state.player.trainingPts += (state.player.seasonStarts >= 5 ? calcTP(pAvg) : 0);
+        else {
+          const drop = state.player.age <= 32 ? 3 : (state.player.age <= 34 ? 4 : 5);
+          for (let i = 0; i < drop; i++) { const d = ALL_DISCS[Math.floor(Math.random() * ALL_DISCS.length)]; state.player[d] = Math.max(55, state.player[d] - 1); }
+        }
+      }
+      state.player.pts = { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
+      state.player.seasonWins = { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
+      state.player.seasonStarts = 0;
+
+      const calcRivalTP = avg => (avg < 70 ? 6 : avg < 75 ? 5 : avg < 80 ? 4 : avg < 85 ? 3 : avg < 90 ? 2 : 1);
+      const activeNames = new Set([state.player.name]);
+      state.rivals.forEach(r => {
+        r.age += 1;
+        r.pts = { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
+        r.seasonWins = { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
+        const actD = ALL_DISCS.filter(d => r.activeDiscs[d]);
+        const rPool = actD.length ? actD : ALL_DISCS;
+        if (r.age <= 30) {
+          const rAvg = Math.round(rPool.reduce((a, d) => a + r[d], 0) / rPool.length);
+          const tp = calcRivalTP(rAvg);
+          for (let i = 0; i < tp; i++) { const d = rPool[Math.floor(Math.random() * rPool.length)]; r[d] = Math.min(97, r[d] + 1); }
+        } else {
+          const drop = r.age <= 32 ? 3 : (r.age <= 34 ? 4 : 5);
+          for (let i = 0; i < drop; i++) { const d = rPool[Math.floor(Math.random() * rPool.length)]; r[d] = Math.max(55, r[d] - 1); }
+        }
+        r.activeDiscs = pickRivalActiveDiscs(r);
+        if ((r.isHistorical && state.seasonYear > r.retireYear) || (!r.isHistorical && r.age >= 35 && Math.random() < 0.35)) r.retired = true;
+        if (!r.retired) activeNames.add(r.name);
+      });
+      const retiredNow = state.rivals.filter(r => r.retired);
+      if (retiredNow.length) { state.retiredRivals.push(...retiredNow); state.rivals = state.rivals.filter(r => !r.retired); }
+      HISTORICAL_DB.forEach((h, idx) => {
+        if (h.d === state.seasonYear && !activeNames.has(h.name)) { state.rivals.push(makeHistoricalRival(h, state.seasonYear, idx)); activeNames.add(h.name); }
+      });
+      while (state.rivals.length < 95) state.rivals.push(createFillerRival(state.rivals.length, activeNames));
+      state.pendingCalendarSetup = false; state.lastRaceId = null; state.calendar = buildEraCalendar(state.seasonYear);
+      saveState(); ui.mainTab = 'calendar'; render();
+    }
+
+    function retireCareer() {
+      if (!confirm('Završiti karijeru i otići u mirovinu?')) return;
+      addDiaryEntry('🏁 Završena aktivna igračka karijera.');
+      state.retired = true; state.retiredAge = state.player.age;
+      saveState(); ui.careerSub = 'wiki'; render();
+    }
+
+    function buildStandingsList(cat) {
+      const isWcsl = cat.startsWith('wcsl_');
+      const disc = isWcsl ? cat.replace('wcsl_', '') : cat;
+      const list = [];
+      if (!state.retired) list.push({ id: 'player', name: state.player.name, flag: state.player.flag, isPlayer: true, pts: isWcsl ? (state.player.wcsl[disc] || 0) : (state.player.pts[disc] || 0), seasonWins: state.player.seasonWins[disc] || 0 });
+      state.rivals.forEach(r => {
+        if (r.retired) return;
+        list.push({ id: r.id, name: r.name, flag: r.flag, isPlayer: false, pts: isWcsl ? (r.wcsl[disc] || 0) : (r.pts[disc] || 0), seasonWins: r.seasonWins[disc] || 0 });
+      });
+      return list.sort((a, b) => b.pts - a.pts || b.seasonWins - a.seasonWins);
+    }
+
+    function openSkierProfile(idOrName) {
+      let person = idOrName === 'player' || idOrName === state.player.name ? state.player
+        : state.rivals.find(r => r.id === idOrName || r.name === idOrName)
+          || state.retiredRivals.find(r => r.id === idOrName || r.name === idOrName)
+          || LEGENDS_HOF.find(l => l.name === idOrName);
+      if (!person) return;
+      const isPlayer = person === state.player;
+      const totW = ALL_DISCS.reduce((a, d) => a + (person.wins[d] || 0), 0);
+      const totG = ALL_DISCS.reduce((a, d) => a + (person.globes[d] || 0), 0);
+      document.getElementById('skierProfileBody').innerHTML = `
+        <div class="card-title"><span>${person.flag} ${person.name}</span><button class="icon-btn" style="color:var(--text);border-color:var(--border)" onclick="closeSkierProfileModal()">✕</button></div>
+        ${typeof person.SL === 'number' ? `<div class="pb-grid">${ALL_DISCS.map(d => `<div class="pb-box"><span>${d}</span><strong>${getEffectiveStat(person, d, isPlayer)}</strong></div>`).join('')}</div>` : ''}
+        <div class="summary-grid">
+          <div class="summary-box"><div class="s-label">🏆 Pobjede</div><div class="s-val">${totW}</div><div class="muted">${ALL_DISCS.map(d => `${d}:${person.wins[d] || 0}`).join(' • ')}</div></div>
+          <div class="summary-box"><div class="s-label">🔮 Veliki / Mali globusi</div><div class="s-val">${person.globes.overall || 0} / ${totG}</div></div>
+          <div class="summary-box"><div class="s-label">🏅 ZOI</div><div class="s-val">🥇${person.zoi.g} 🥈${person.zoi.s} 🥉${person.zoi.b}</div></div>
+          <div class="summary-box"><div class="s-label">🌍 SP</div><div class="s-val">🥇${person.sp.g} 🥈${person.sp.s} 🥉${person.sp.b}</div></div>
+        </div>`;
+      document.getElementById('skierProfileModal').classList.remove('hidden');
+    }
+    function closeSkierProfileModal() { document.getElementById('skierProfileModal').classList.add('hidden'); }
+
+    function openNewCareerModal() {
+      document.getElementById('newSkierCountry').innerHTML = RANDOM_NAMES.map(c => `<option value="${c.code}">${c.flag} ${c.name}</option>`).join('');
+      randomizeNewSkier();
+      document.getElementById('newCareerModal').classList.remove('hidden');
+    }
+    function closeNewCareerModal() { document.getElementById('newCareerModal').classList.add('hidden'); }
+    function applySkierArchetype(type) {
+      if (type === 'tech') { statSL.value = 72; statGS.value = 71; statSG.value = 58; statDH.value = 57; statAC.value = 66; }
+      else if (type === 'speed') { statSL.value = 57; statGS.value = 59; statSG.value = 71; statDH.value = 72; statAC.value = 66; }
+      else { statSL.value = 66; statGS.value = 66; statSG.value = 65; statDH.value = 65; statAC.value = 70; }
+      syncSliderLabels();
+    }
+    function randomizeNameOnly() {
+      const code = document.getElementById('newSkierCountry').value;
+      const c = RANDOM_NAMES.find(x => x.code === code) || RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)];
+      document.getElementById('newSkierName').value = `${c.first[Math.floor(Math.random() * c.first.length)]} ${c.last[Math.floor(Math.random() * c.last.length)]}`;
+    }
+    function randomizeCountryOnly() {
+      const c = RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)];
+      document.getElementById('newSkierCountry').value = c.code;
+      randomizeNameOnly();
+    }
+    function randomizeAgeOnly() { document.getElementById('newSkierAge').value = 17 + Math.floor(Math.random() * 8); }
+    function syncSliderLabels() {
+      ['SL', 'GS', 'SG', 'DH', 'AC'].forEach(d => {
+        const el = document.getElementById('stat' + d), lbl = document.getElementById('val' + d);
+        if (el && lbl) lbl.textContent = el.value + '/97';
+      });
+    }
+    function randomizeNewSkier() {
+      randomizeCountryOnly(); randomizeAgeOnly();
+      statSL.value = 60 + Math.floor(Math.random() * 14); statGS.value = 60 + Math.floor(Math.random() * 14);
+      statSG.value = 58 + Math.floor(Math.random() * 14); statDH.value = 58 + Math.floor(Math.random() * 14);
+      statAC.value = 60 + Math.floor(Math.random() * 14); syncSliderLabels();
+    }
+    function createNewCareer() {
+      const name = newSkierName.value.trim() || 'Ana Kovačić';
+      const c = RANDOM_NAMES.find(x => x.code === newSkierCountry.value) || RANDOM_NAMES[0];
+      const startAge = Math.min(24, Math.max(17, Number(document.getElementById('newSkierAge').value) || 18));
+      const stats = {
+        SL: Math.min(82, Math.max(55, Number(statSL.value) || 66)), GS: Math.min(82, Math.max(55, Number(statGS.value) || 66)),
+        SG: Math.min(82, Math.max(55, Number(statSG.value) || 62)), DH: Math.min(82, Math.max(55, Number(statDH.value) || 62)),
+        AC: Math.min(82, Math.max(55, Number(statAC.value) || 65))
+      };
+      liveRace = null; state = createInitialState(name, c, stats); state.player.age = startAge;
+      saveState(); closeNewCareerModal(); ui.mainTab = 'career'; ui.careerSub = 'overview'; render();
+    }
+
+    function openEditCalendarModal() {
+      if (state.calendar.some(r => r.done)) return;
+      editCalendarList.innerHTML = state.calendar.map((r, i) => `
+        <label style="display:flex;align-items:center;justify-content:space-between;padding:7px 6px;border-bottom:1px solid var(--border);font-size:13px">
+          <span>${i + 1}. ${r.flag} <strong>${r.venue}</strong> (${r.disc}) ${r.major ? `<span class="badge badge-${r.major.toLowerCase()}">${r.major}</span>` : ''}</span>
+          <input type="checkbox" class="cal-edit-cb" data-idx="${i}" checked ${r.major ? 'disabled' : ''} style="width:18px;height:18px" />
+        </label>`).join('');
+      editCalendarModal.classList.remove('hidden');
+    }
+    function closeEditCalendarModal() { editCalendarModal.classList.add('hidden'); }
+    function saveEditedCalendar() {
+      const kept = [];
+      document.querySelectorAll('.cal-edit-cb').forEach(cb => { if (cb.checked) kept.push(state.calendar[Number(cb.dataset.idx)]); });
+      if (kept.length < 5) { alert('Mora ostati barem 5 utrka!'); return; }
+      state.calendar = kept.map((r, i) => ({ ...r, id: i + 1 })); saveState(); closeEditCalendarModal(); render();
+    }
+
+    function renderHeader() {
+      const endY = String(state.seasonYear + 1).slice(-2);
+      document.getElementById('headerTitle').textContent = `⛷️ FIS Era (Ž) ${state.seasonYear}/${endY}`;
+      const next = getNextPlayerRace() || getNextRace();
+      const role = state.retired ? `Umirovljena (${state.retiredAge} god.)` : `${state.player.age} god.`;
+      document.getElementById('headerSub').textContent = `${state.player.name} (${role}) • ${state.pendingCalendarSetup || !next ? 'Kraj sezone!' : `Sljedeće: ${next.venue} (${next.disc})`}`;
+    }
+
+    function renderCareerTab() {
+      const subTabs = `
+        <div class="sub-tabs">
+          <button class="sub-tab ${ui.careerSub === 'overview' ? 'active' : ''}" onclick="setCareerSub('overview')">👤 Pregled</button>
+          <button class="sub-tab ${ui.careerSub === 'wiki' ? 'active' : ''}" onclick="setCareerSub('wiki')">📖 Wikipedia</button>
+          <button class="sub-tab ${ui.careerSub === 'hof' ? 'active' : ''}" onclick="setCareerSub('hof')">🏛️ Hall of Fame</button>
+          <button class="sub-tab ${ui.careerSub === 'skiers' ? 'active' : ''}" onclick="setCareerSub('skiers')">🎿 Sve skijašice</button>
+        </div>`;
+      if (ui.careerSub === 'wiki') return subTabs + renderWikiView();
+      if (ui.careerSub === 'hof') return subTabs + renderHofView();
+      if (ui.careerSub === 'skiers') return subTabs + renderAllSkiersView();
+
+      const p = state.player, sp = getSponsorObj(p.sponsor);
+      const totW = ALL_DISCS.reduce((a, d) => a + (p.wins[d] || 0), 0);
+      const totG = ALL_DISCS.reduce((a, d) => a + (p.globes[d] || 0), 0);
+      const acLive = isAcActive(state.seasonYear), hasMore = state.calendar.some(r => !r.done);
+
+      return subTabs + `
+        <div class="card">
+          <div class="card-title"><span>${p.flag} ${p.name}</span><span class="badge badge-era">${acLive ? 'AC AKTIVNA' : 'AC UGAŠENA'}</span></div>
+          ${!state.retired && p.trainingPts > 0 ? `<div class="tp-banner">💪 Imaš <strong>${p.trainingPts}</strong> bodova za trening! Klikni <strong>+1</strong> pored discipline:</div>` : ''}
+          ${ALL_DISCS.map(d => {
+            const base = p[d] || 60, bonus = sp ? (sp.bonus[d] || 0) : 0;
+            const plus = (!state.retired && p.trainingPts > 0) ? `<button class="plus-btn" onclick="spendTrainingPoint('${d}')">+1</button>` : '';
+            return `<div class="stat-row"><div class="stat-header"><span>${d} — ${DISC_NAMES[d]}</span><span>${base + bonus}${bonus > 0 ? ` <span style="color:#10b981">(${base}+${bonus})</span>` : ''}${plus}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, base + bonus)}%"></div></div></div>`;
+          }).join('')}
+          <div class="pb-grid">${ALL_DISCS.map(d => `<div class="pb-box"><span>${d}</span><strong>${p.careerBest[d] ? p.careerBest[d] + '.' : '—'}</strong></div>`).join('')}</div>
+          ${!state.retired ? `<div class="disc-grid">${ALL_DISCS.map(d => { const disabled = d === 'AC' && !acLive; return `<div class="disc-toggle ${p.active[d] && !disabled ? 'on' : ''} ${disabled ? 'disabled' : ''}" onclick="toggleDiscipline('${d}')"><span class="d-code">${d}</span><span class="d-state">${disabled ? 'OFF' : (p.active[d] ? 'DA' : 'NE')}</span></div>`; }).join('')}</div>` : ''}
+          <div class="summary-grid">
+            <div class="summary-box"><div class="s-label">🏆 Pobjede / Postolja</div><div class="s-val">${totW} / ${p.podiums.p1 + p.podiums.p2 + p.podiums.p3}</div></div>
+            <div class="summary-box"><div class="s-label">🔮 Veliki / Mali globusi</div><div class="s-val">${p.globes.overall} / ${totG}</div></div>
+            <div class="summary-box"><div class="s-label">🏅 ZOI</div><div class="s-val">🥇${p.zoi.g} 🥈${p.zoi.s} 🥉${p.zoi.b}</div></div>
+            <div class="summary-box"><div class="s-label">🌍 SP</div><div class="s-val">🥇${p.sp.g} 🥈${p.sp.s} 🥉${p.sp.b}</div></div>
+          </div>
+          ${p.sponsor
+            ? `<div class="sponsor-box"><strong style="color:#10b981;font-size:13px">🤝 Sponzor: ${sp.name} (${sp.desc})</strong></div>`
+            : `<div class="sponsor-box"><strong style="color:#10b981;font-size:13px">🤝 Doživotni sponzor:</strong><div class="sponsor-controls"><select id="sponsorSelect">${SPONSORS.map(s => `<option value="${s.id}">${s.name} (${s.desc})</option>`).join('')}</select><button class="btn btn-success" onclick="signSponsor()">✍️ Potpiši</button></div></div>`}
+        </div>
+        <div class="card">
+          ${state.pendingCalendarSetup
+            ? `<button class="btn btn-success" onclick="proceedToNextSeasonCalendar()">📅 Dalje u sezonu ${state.seasonYear + 1}/${String(state.seasonYear + 2).slice(-2)}</button>`
+            : hasMore
+            ? `<button class="btn btn-warning" onclick="simulateRestOfSeason()">⏩ Simuliraj kraj sezone</button>`
+            : `<button class="btn btn-success" onclick="finishSeasonAndShowStandings()">🎉 Završi sezonu</button>`}
+        </div>
+        ${!state.retired ? `<div class="card"><button class="btn btn-danger" onclick="retireCareer()">🏁 Odlazak u mirovinu</button></div>` : ''}`;
+    }
+
+    function renderWikiView() {
+      const p = state.player;
+      const sp = getSponsorObj(p.sponsor);
+      const totW = ALL_DISCS.reduce((a, d) => a + (p.wins[d] || 0), 0);
+      const totPod = (p.podiums.p1 || 0) + (p.podiums.p2 || 0) + (p.podiums.p3 || 0);
+      const activeYears = `2007. – ${state.retired ? state.seasonYear + '.' : 'danas'}`;
+
+      const techAvg = ((p.SL || 60) + (p.GS || 60)) / 2;
+      const speedAvg = ((p.SG || 60) + (p.DH || 60)) / 2;
+      const specialty = Math.abs(techAvg - speedAvg) < 5
+        ? 'all-rounder skijašica'
+        : (techAvg > speedAvg ? 'specijalistica za tehničke discipline (slalom i veleslalom)' : 'specijalistica za brze discipline (spust i superveleslalom)');
+
+      const globeTexts = [];
+      if (p.globes.overall > 0) globeTexts.push(`${p.globes.overall}× Veliki kristalni globus (${(p.globeYears.overall || []).join(', ')})`);
+      ALL_DISCS.forEach(d => {
+        if ((p.globes[d] || 0) > 0) globeTexts.push(`${p.globes[d]}× Mali globus u disciplini ${DISC_NAMES[d]} (${(p.globeYears[d] || []).join(', ')})`);
+      });
+
+      const zoiTotal = (p.zoi.g || 0) + (p.zoi.s || 0) + (p.zoi.b || 0);
+      const spTotal = (p.sp.g || 0) + (p.sp.s || 0) + (p.sp.b || 0);
+      const history = Array.isArray(p.seasonHistory) ? p.seasonHistory : [];
+      const diary = Array.isArray(p.diary) ? p.diary : [];
+      const majorHist = Array.isArray(p.majorHistory) ? p.majorHistory : [];
+      const globeTrophies = Array.isArray(p.globeTrophies) ? p.globeTrophies : [];
+      const zoiMedals = (p.majorMedals || []).filter(m => m.type === 'ZOI');
+      const spMedals = (p.majorMedals || []).filter(m => m.type === 'SP');
+
+      return `
+        <div class="card">
+          <div class="card-title">
+            <span>📖 Wikipedia — ${p.name}</span>
+            <span class="badge">${activeYears}</span>
+          </div>
+
+          <p class="wiki-p">
+            <strong>${p.name}</strong> (${p.flag} ${p.countryName}, ${state.retired ? `umirovljena sa ${state.retiredAge || p.age} god.` : `${p.age} god.`}) ${state.retired ? 'bivša je ' : 'profesionalna je '}alpska skijašica koja se natječe u FIS Svjetskom kupu (${activeYears}). Po skijaškom profilu ističe se kao ${specialty}${sp ? `, a tijekom karijere nastupa na opremi proizvođača <strong>${sp.name}</strong>` : ''}.
+          </p>
+          <p class="wiki-p">
+            U Svjetskom kupu ostvarila je ukupno <strong>${totW} pobjeda</strong> i <strong>${totPod} pobjedničkih postolja</strong> u <strong>${p.racesStarts}</strong> nastupa.${p.firstPodiumInfo ? ` Prvo pobjedničko postolje zabilježila je na utrci <strong>${p.firstPodiumInfo}</strong>.` : ''}${p.firstWinInfo ? ` Prvu pobjedu karijere proslavila je na utrci <strong>${p.firstWinInfo}</strong>.` : ''}${globeTexts.length ? ` U riznici trofeja posjeduje: <strong>${globeTexts.join('; ')}</strong>.` : ''} Na velikim natjecanjima osvojila je ukupno <strong>${zoiTotal}</strong> olimpijskih medalja (🥇${p.zoi.g} 🥈${p.zoi.s} 🥉${p.zoi.b}) te <strong>${spTotal}</strong> medalja sa Svjetskih prvenstava (🥇${p.sp.g} 🥈${p.sp.s} 🥉${p.sp.b}).
+          </p>
+
+          <div class="wiki-h">📊 Sažetak karijere</div>
+          <div class="summary-grid">
+            <div class="summary-box">
+              <div class="s-label">Pobjede u SK (${totW})</div>
+              <div class="s-val" style="font-size:13px;line-height:1.45">${ALL_DISCS.map(d => `${d}:${p.wins[d] || 0}`).join(' • ')}</div>
+            </div>
+            <div class="summary-box">
+              <div class="s-label">Postolja (${totPod}) / Globusi</div>
+              <div class="s-val" style="font-size:13px;line-height:1.45">
+                🥇${p.podiums.p1 || 0} 🥈${p.podiums.p2 || 0} 🥉${p.podiums.p3 || 0} • 🔮${p.globes.overall || 0} / 💎${ALL_DISCS.reduce((a, d) => a + (p.globes[d] || 0), 0)}<br>
+                <span class="muted" style="font-size:11px;font-weight:700">${ALL_DISCS.map(d => `${d}:${(p.podiumsByDisc && p.podiumsByDisc[d]) || 0}`).join(' • ')}</span>
+              </div>
+            </div>
+            <div class="summary-box">
+              <div class="s-label">ZOI medalje</div>
+              <div class="s-val" style="font-size:14px">🥇 ${p.zoi.g || 0} &nbsp;🥈 ${p.zoi.s || 0} &nbsp;🥉 ${p.zoi.b || 0}</div>
+            </div>
+            <div class="summary-box">
+              <div class="s-label">SP medalje</div>
+              <div class="s-val" style="font-size:14px">🥇 ${p.sp.g || 0} &nbsp;🥈 ${p.sp.s || 0} &nbsp;🥉 ${p.sp.b || 0}</div>
+            </div>
+          </div>
+
+          <div class="pb-grid">
+            ${ALL_DISCS.map(d => `<div class="pb-box"><span>Best SK ${d}</span><strong>${p.careerBest[d] ? p.careerBest[d] + '.' : '—'}</strong></div>`).join('')}
+          </div>
+
+          <div class="wiki-h">🏆 Vitrina — Svjetski kup (Globusi)</div>
+          ${globeTrophies.length ? `<table><thead><tr><th>Trofej</th><th>Godina</th><th class="num">Disciplina</th></tr></thead><tbody>${globeTrophies.map(g => `<tr><td><strong>${g.trophy}</strong></td><td>${g.year}.</td><td class="num">${g.disc}</td></tr>`).join('')}</tbody></table>` : `<div class="muted">Još nema osvojenih kristalnih globusa.</div>`}
+
+          <div class="wiki-h">🏅 Vitrina — Zimske olimpijske igre (ZOI)</div>
+          ${zoiMedals.length ? `<table><thead><tr><th>Medalja</th><th>Godina</th><th>Domaćin</th><th class="num">Disciplina</th></tr></thead><tbody>${zoiMedals.map(m => `<tr><td><strong>${m.medal}</strong></td><td>${m.year}.</td><td>${m.host}</td><td class="num">${m.disc}</td></tr>`).join('')}</tbody></table>` : `<div class="muted">Još nema olimpijskih medalja.</div>`}
+
+          <div class="wiki-h">🌍 Vitrina — Svjetsko prvenstvo (SP)</div>
+          ${spMedals.length ? `<table><thead><tr><th>Medalja</th><th>Godina</th><th>Domaćin</th><th class="num">Disciplina</th></tr></thead><tbody>${spMedals.map(m => `<tr><td><strong>${m.medal}</strong></td><td>${m.year}.</td><td>${m.host}</td><td class="num">${m.disc}</td></tr>`).join('')}</tbody></table>` : `<div class="muted">Još nema medalja sa Svjetskih prvenstava.</div>`}
+
+          <div class="wiki-h">📒 Dnevnik karijere (Prijelomni trenutci)</div>
+          ${diary.length ? `<table><thead><tr><th>Dob / Sezona</th><th>Postignuće</th></tr></thead><tbody>${diary.map(item => `<tr><td style="white-space:nowrap"><strong>${item.age} god.</strong><br><span class="muted">(${item.season})</span></td><td>${item.text}</td></tr>`).join('')}</tbody></table>` : `<div class="muted">Još nema zabilježenih prijelomnih trenutaka.</div>`}
+
+          <div class="wiki-h">🌍 Svi nastupi na ZOI i SP</div>
+          ${majorHist.length ? `<table><thead><tr><th>God.</th><th>Natjecanje</th><th>Disc</th><th class="num">Plasman</th></tr></thead><tbody>${majorHist.map(m => `<tr><td>${m.year}</td><td><span class="badge badge-${m.type.toLowerCase()}">${m.type}</span> ${m.host}</td><td>${m.disc}</td><td class="num"><strong>${m.rank}</strong></td></tr>`).join('')}</tbody></table>` : `<div class="muted">Još nema nastupa na ZOI ili SP.</div>`}
+
+          <div class="wiki-h">🏆 Pobjede u Svjetskom kupu (${(p.winList || []).length})</div>
+          ${(p.winList && p.winList.length)
+            ? p.winList.map(w => `<div style="font-size:13px;padding:4px 0;border-bottom:1px solid rgba(148,163,184,0.12)"><strong>${w.year}.</strong> ${w.flag} ${w.venue} — <span class="badge">${DISC_NAMES[w.disc] || w.disc}</span></div>`).join('')
+            : `<div class="muted">Još nema zabilježenih pobjeda.</div>`}
+
+          <div class="wiki-h">🥇 Postolja u Svjetskom kupu (${(p.podiumList || []).length})</div>
+          ${(p.podiumList && p.podiumList.length)
+            ? p.podiumList.map(pod => `<div style="font-size:13px;padding:4px 0;border-bottom:1px solid rgba(148,163,184,0.12)"><strong>${pod.year}.</strong> ${pod.flag} ${pod.venue} — <span class="badge">${DISC_NAMES[pod.disc] || pod.disc}</span> <strong>(${pod.rank}. mj.)</strong></div>`).join('')
+            : `<div class="muted">Još nema zabilježenih postolja.</div>`}
+
+          <div class="wiki-h">📅 Kronologija po sezonama</div>
+          ${history.length ? `<table><thead><tr><th>Sezona</th><th>Ukupno</th><th class="center">Pob.</th><th>Discipline / Trofeji</th></tr></thead><tbody>${history.map(s => `<tr><td style="white-space:nowrap"><strong>${s.season}</strong><br><span class="muted">${s.age} god.</span></td><td style="white-space:nowrap"><strong>${s.overallRank}</strong><br><span class="muted">${s.overallPts} bod.</span></td><td class="center"><strong>${s.wins}</strong></td><td>${s.discRanks}${s.trophies && s.trophies !== '—' ? `<br><span style="color:#fbbf24;font-weight:700">🏆 ${s.trophies}</span>` : ''}</td></tr>`).join('')}</tbody></table>` : `<div class="muted">Sezonska kronologija upisuje se po završetku svake sezone.</div>`}
+        </div>
+      `;
+    }
+
+    function renderHofView() {
+      const cats = [
+        { id: 'wins_all', label: '🏆 Ukupne pobjede', unit: 'pobjeda' }, { id: 'wins_SL', label: 'SL pobj.', unit: 'pobjeda' },
+        { id: 'wins_GS', label: 'GS pobj.', unit: 'pobjeda' }, { id: 'wins_SG', label: 'SG pobj.', unit: 'pobjeda' },
+        { id: 'wins_DH', label: 'DH pobj.', unit: 'pobjeda' }, { id: 'wins_AC', label: 'AC pobj.', unit: 'pobjeda' },
+        { id: 'globes_overall', label: '🔮 Veliki globusi', unit: 'globusa' }, { id: 'globes_small', label: '💎 Mali globusi (uk.)', unit: 'globusa' },
+        { id: 'globes_SL', label: '💎 SL globusi', unit: 'globusa' }, { id: 'globes_GS', label: '💎 GS globusi', unit: 'globusa' },
+        { id: 'globes_SG', label: '💎 SG globusi', unit: 'globusa' }, { id: 'globes_DH', label: '💎 DH globusi', unit: 'globusa' },
+        { id: 'globes_AC', label: '💎 AC globusi', unit: 'globusa' }, { id: 'medals_zoi', label: '🏅 ZOI medalje', unit: 'medalja' },
+        { id: 'medals_sp', label: '🌍 SP medalje', unit: 'medalja' }, { id: 'nations', label: '🏳️ Kup nacija', unit: 'bod.' }
+      ];
+      const activeCat = cats.find(c => c.id === ui.hofCat) || cats[0];
+      if (ui.hofCat === 'nations') {
+        const natMap = {};
+        const addPts = (flag, pts) => { if (flag && pts) natMap[flag] = (natMap[flag] || 0) + pts; };
+        addPts(state.player.flag, state.player.pts?.overall || 0);
+        state.rivals.forEach(r => addPts(r.flag, r.pts?.overall || 0));
+        const sortedNat = Object.entries(natMap).map(([flag, val]) => ({ flag, val })).sort((a, b) => b.val - a.val);
+        const myNatIdx = sortedNat.findIndex(n => n.flag === state.player.flag);
+        return `
+          <div class="card">
+            <div class="card-title"><span>🏛️ Hall of Fame</span></div>
+            <div class="hof-grid">${cats.map(c => `<button class="hof-btn ${ui.hofCat === c.id ? 'active' : ''}" onclick="setHofCat('${c.id}')">${c.label}</button>`).join('')}</div>
+            <div class="me-banner">🏳️ Tvoja nacija: ${myNatIdx !== -1 ? `${myNatIdx + 1}. mjesto` : 'Bez bodova'} • ${state.player.flag} • ${natMap[state.player.flag] || 0} bod.</div>
+            <table><thead><tr><th>#</th><th>Država</th><th class="num">${activeCat.unit}</th></tr></thead>
+            <tbody>${sortedNat.length ? sortedNat.map((n, i) => `<tr class="${n.flag === state.player.flag ? 'me-row' : ''}"><td>${i + 1}.</td><td>${n.flag}</td><td class="num"><strong>${n.val}</strong></td></tr>`).join('') : `<tr><td colspan="3" class="muted">Još nema osvojenih bodova ove sezone.</td></tr>`}</tbody></table>
+          </div>`;
+      }
+      const all = [{ id: 'player', name: state.player.name, flag: state.player.flag, isPlayer: true, wins: state.player.wins, globes: state.player.globes, zoi: state.player.zoi, sp: state.player.sp }, ...state.rivals, ...state.retiredRivals, ...LEGENDS_HOF];
+      const getVal = p => {
+        if (ui.hofCat === 'wins_all') return ALL_DISCS.reduce((a, d) => a + (p.wins?.[d] || 0), 0);
+        if (ui.hofCat.startsWith('wins_')) return p.wins?.[ui.hofCat.replace('wins_', '')] || 0;
+        if (ui.hofCat === 'globes_overall') return p.globes?.overall || 0;
+        if (ui.hofCat === 'globes_small') return ALL_DISCS.reduce((a, d) => a + (p.globes?.[d] || 0), 0);
+        if (ui.hofCat === 'medals_zoi') { const m = p.zoi || { g: 0, s: 0, b: 0 }; return (m.g || 0) + (m.s || 0) + (m.b || 0); }
+        if (ui.hofCat === 'medals_sp') { const m = p.sp || { g: 0, s: 0, b: 0 }; return (m.g || 0) + (m.s || 0) + (m.b || 0); }
+        return p.globes?.[ui.hofCat.replace('globes_', '')] || 0;
+      };
+      const isMedalCat = ui.hofCat === 'medals_zoi' || ui.hofCat === 'medals_sp';
+      const sorted = all.map(p => ({ ...p, val: getVal(p) })).filter(p => p.val > 0).sort((a, b) => {
+        if (isMedalCat) {
+          const key = ui.hofCat === 'medals_zoi' ? 'zoi' : 'sp';
+          const ma = a[key] || { g: 0, s: 0, b: 0 }, mb = b[key] || { g: 0, s: 0, b: 0 };
+          return (mb.g - ma.g) || (mb.s - ma.s) || (mb.b - ma.b);
+        }
+        return b.val - a.val;
+      });
+      const formatVal = p => { if (!isMedalCat) return p.val; const m = (ui.hofCat === 'medals_zoi' ? p.zoi : p.sp) || { g: 0, s: 0, b: 0 }; return `🥇${m.g || 0} 🥈${m.s || 0} 🥉${m.b || 0} (${p.val})`; };
+      const meIdx = sorted.findIndex(p => p.isPlayer), meObj = all.find(p => p.isPlayer);
+      return `
+        <div class="card">
+          <div class="card-title"><span>🏛️ Hall of Fame</span></div>
+          <div class="hof-grid">${cats.map(c => `<button class="hof-btn ${ui.hofCat === c.id ? 'active' : ''}" onclick="setHofCat('${c.id}')">${c.label}</button>`).join('')}</div>
+          <div class="me-banner">⛷️ ${meIdx !== -1 ? `${meIdx + 1}. mjesto` : 'Bez učinka'} • ${meObj.flag} ${meObj.name} • ${formatVal({ ...meObj, val: getVal(meObj) })} ${isMedalCat ? '' : activeCat.unit}</div>
+          <table><thead><tr><th>#</th><th>Skijašica</th><th class="num">${activeCat.unit}</th></tr></thead>
+          <tbody>${sorted.slice(0, 40).map((s, i) => `<tr class="clickable-row ${s.isPlayer ? 'me-row' : ''}" onclick="openSkierProfile('${(s.id || s.name).replace(/'/g, "\\'")}')"><td>${i + 1}.</td><td>${s.flag} ${s.name}</td><td class="num"><strong>${formatVal(s)}</strong></td></tr>`).join('')}</tbody></table>
+        </div>`;
+    }
+
+    function renderAllSkiersView() {
+      const rows = [{ id: 'player', ...state.player, isPlayer: true }, ...state.rivals.filter(r => !r.retired)];
+      return `
+        <div class="card">
+          <div class="card-title"><span>🎿 Aktivne skijašice (${rows.length})</span></div>
+          <table><thead><tr><th>Skijašica</th><th class="center">God</th><th class="center">SL</th><th class="center">GS</th><th class="center">SG</th><th class="center">DH</th><th class="center">AC</th></tr></thead>
+          <tbody>${rows.map(s => `<tr class="clickable-row ${s.isPlayer ? 'me-row' : ''}" onclick="openSkierProfile('${s.id.replace(/'/g, "\\'")}')"><td>${s.flag} ${s.name}</td><td class="center">${s.age}</td><td class="center">${s.SL}</td><td class="center">${s.GS}</td><td class="center">${s.SG}</td><td class="center">${s.DH}</td><td class="center">${s.AC}</td></tr>`).join('')}</tbody></table>
+        </div>`;
+    }
+
+    function renderRaceTab() {
+      if (liveRace) {
+        const race = state.calendar.find(r => r.id === liveRace.raceId);
+        const curSkier = liveRace.starters[liveRace.currentIdx];
+        const isMyTurn = curSkier && curSkier.isPlayer;
+        const playerAhead = liveRace.starters.slice(liveRace.currentIdx).some(s => s.isPlayer);
+        const myStarter = liveRace.starters.slice(liveRace.currentIdx).find(s => s.isPlayer);
+        const myStartInfo = myStarter
+          ? `<br><span style="color:#60a5fa;font-weight:800">🎿 Tvoj start: #${liveRace.run === 2 ? myStarter.r2Bib : myStarter.bib}${liveRace.run === 2 ? ` (${myStarter.r1Rank}. iz 1. vožnje)` : ''}</span>`
+          : '';
+        const arr = liveRace.run === 1 ? liveRace.doneRun1 : liveRace.doneRun2;
+        const leader = arr.filter(x => !x.dnf).sort((a, b) => a.totalTime - b.totalTime)[0];
+        const sortedSoFar = [...arr.filter(x => !x.dnf).sort((a, b) => a.totalTime - b.totalTime), ...arr.filter(x => x.dnf)];
+        const myLiveIdx = sortedSoFar.findIndex(x => x.isPlayer), myLiveRow = myLiveIdx !== -1 ? sortedSoFar[myLiveIdx] : null;
+        const myLiveBanner = myLiveRow ? `<div class="me-banner">⛷️ Trenutno: <strong>${myLiveRow.dnf ? 'DNF' : `${myLiveIdx + 1}. mjesto`}</strong> • ${myLiveRow.flag} ${myLiveRow.name} • ${myLiveRow.dnf ? 'DNF' : (leader && myLiveRow.totalTime === leader.totalTime ? formatRaceTime(myLiveRow.totalTime) : '+' + (myLiveRow.totalTime - leader.totalTime).toFixed(2))}</div>` : '';
+        let splitHtml = '';
+        if (liveRace.lastPlayerSplits && !liveRace.lastPlayerSplits.dnf && leader) {
+          const sp = liveRace.lastPlayerSplits.splits, myTotal = liveRace.lastPlayerSplits.time, lTime = liveRace.run === 1 ? leader.r1Time : (leader.r2Time || myTotal);
+          splitHtml = `<div class="split-box">
+            <div class="split-item"><span class="sp-label">Sektor 1</span><strong>${sp[0].toFixed(2)}</strong></div>
+            <div class="split-item"><span class="sp-label">Sektor 2</span><strong>${sp[1].toFixed(2)}</strong></div>
+            <div class="split-item"><span class="sp-label">Sektor 3</span><strong>${sp[2].toFixed(2)}</strong></div>
+            <div class="split-item"><span class="sp-label">Cilj</span><strong class="${myTotal <= lTime ? 'split-green' : 'split-red'}">${formatRaceTime(myTotal)}</strong></div>
+          </div>`;
+        }
+        const { yellowId, redId } = getLeaderIds(race.disc);
+        const bibIcon = id => (id === redId ? '🔴 ' : '') + (id === yellowId ? '🟡 ' : '');
+        const startGapTxt = (liveRace.run === 2 && curSkier && leader) ? (() => {
+          const diff = Number(curSkier.r1Time.toFixed(2)) - Number(leader.r1Time.toFixed(2));
+          return diff <= 0 ? `<div class="muted" style="color:#34d399;font-weight:800;margin-top:4px">🟢 Prednost iz 1. vožnje na startu: ${diff.toFixed(2)} s (vs ${leader.name})</div>` : `<div class="muted" style="margin-top:4px">⏱️ Zaostatak iz 1. vožnje: +${diff.toFixed(2)} s (vs ${leader.name})</div>`;
+        })() : '';
+
+        let controls = '';
+        if (liveRace.raceFinished) controls = `<button class="btn" onclick="liveRace=null;render();">➡️ Sljedeća utrka</button>`;
+        else if (liveRace.run1Finished) controls = `<button class="btn btn-success" onclick="startRun2()">${race.disc === 'AC' ? '🏁 Pokreni 2. vožnju (Slalom)' : '🏁 Pokreni 2. vožnju (Top 30 obrnuto)'}</button>`;
+        else if (isMyTurn) controls = `<div class="me-banner" style="margin-bottom:8px">🎿 <strong>Ti si na startu!</strong> (${liveRace.run === 2 ? `${curSkier.flag} ${curSkier.name} — ${curSkier.r1Rank}. iz 1. vožnje` : `${curSkier.flag} ${curSkier.name}, #${curSkier.bib}`})${startGapTxt}</div><div class="btn-row-3"><button class="btn btn-danger" style="padding:11px 4px;font-size:13px" onclick="stepLiveSkier('risk')">🔥 Max rizik</button><button class="btn btn-success" style="padding:11px 4px;font-size:13px" onclick="stepLiveSkier('safe')">🛡️ Sigurno</button><button class="btn" style="padding:11px 4px;font-size:13px" onclick="stepLiveSkier('normal')">⚖️ Normalno</button></div>`;
+        else if (curSkier) controls = `<div class="workload-banner">Sljedeća na startu: <strong>${liveRace.run === 2 ? `${bibIcon(curSkier.id)}${curSkier.flag} ${curSkier.name} — ${curSkier.r1Rank}. iz 1. vožnje` : `#${curSkier.bib} ${bibIcon(curSkier.id)}${curSkier.flag} ${curSkier.name}`}</strong>${liveRace.weather ? `<br><span class="muted">${liveRace.weather.label}</span>` : ''}${startGapTxt}${myStartInfo}</div><div class="btn-row"><button class="btn btn-secondary" onclick="stepLiveSkier('normal')">⏭️ Sljedeća skijašica</button>${playerAhead ? `<button class="btn btn-warning" onclick="simUntilPlayer()">⏩ Do mog starta</button>` : `<button class="btn btn-success" onclick="simToEndOfRun()">🏁 Do kraja utrke</button>`}</div>`;
+
+        return `
+          <div class="card">
+            <div class="card-title"><span>${race.flag} ${race.venue} — <span class="badge">${DISC_NAMES[race.disc]}</span></span><span class="badge badge-era">${liveRace.raceIndex + 1}/${state.calendar.length} • ${liveRace.twoRun ? `${liveRace.run}. vožnja` : '1 vožnja'}</span></div>
+            ${controls}
+            ${liveRace.lastPlayerNote ? `<p class="muted" style="margin-top:8px"><strong>${liveRace.lastPlayerNote}</strong></p>` : ''}
+            ${splitHtml}
+          </div>
+          ${myLiveBanner}
+          <div class="card">
+            <div class="card-title"><span>Trenutni poredak (${sortedSoFar.length}/${liveRace.starters.length})</span></div>
+            <table><thead><tr><th>#</th><th>Bib</th><th>Skijašica</th><th class="num">Vrijeme / Zaost.</th></tr></thead>
+            <tbody>${sortedSoFar.slice(0, 35).map((r, i) => `<tr class="${r.isPlayer ? 'me-row' : ''}"><td>${r.dnf ? 'DNF' : (i + 1) + '.'}</td><td>${liveRace.run === 2 ? r.r2Bib : r.bib}</td><td>${bibIcon(r.id)}${r.flag} ${r.name}</td><td class="num">${r.dnf ? 'DNF' : (leader && r.totalTime !== leader.totalTime ? '+' + (r.totalTime - leader.totalTime).toFixed(2) : formatRaceTime(r.totalTime))}</td></tr>`).join('')}</tbody></table>
+          </div>`;
+      }
+
+      const next = getNextRace(), lastRace = state.lastRaceId ? state.calendar.find(r => r.id === state.lastRaceId) : null;
+      const btnHtml = state.pendingCalendarSetup ? `<button class="btn btn-success" onclick="proceedToNextSeasonCalendar()">📅 Dalje u novu sezonu</button>` : !next ? `<button class="btn btn-success" onclick="finishSeasonAndShowStandings()">🎉 Završi sezonu</button>` : `<button class="btn" onclick="startLiveRace()">⛷️ Otvori utrku: ${next.venue} (${next.disc})</button>`;
+      if (!lastRace || !lastRace.results) return `<div class="card">${btnHtml}</div><div class="card"><p class="muted">Pritisni gumb iznad za ulazak na startnu listu prve utrke!</p></div>`;
+      const meRes = lastRace.results.rows.find(r => r.isPlayer), { yellowId, redId } = getLeaderIds(lastRace.disc), bibIcon = id => (id === redId ? '🔴 ' : '') + (id === yellowId ? '🟡 ' : '');
+      return `
+        <div class="card">${btnHtml}</div>
+        ${meRes ? `<div class="me-banner">⛷️ Bib #${meRes.bib} • ${bibIcon(meRes.id)}${meRes.flag} ${meRes.name} • ${meRes.dnq ? `DNQ (${meRes.rank}. mj.)` : meRes.dnf ? 'DNF' : meRes.rank + '. mj.'} • ${meRes.gap}${meRes.pts > 0 ? ` • +${meRes.pts} bod.` : ''}</div>` : ''}
+        <div class="card">
+          <div class="card-title"><span>${lastRace.flag} ${lastRace.venue} — ${DISC_NAMES[lastRace.disc]}</span><span class="muted">${lastRace.results.startersCount} skijašica</span></div>
+          <table><thead><tr><th>#</th><th>Bib</th><th>Skijašica</th><th class="num">Vrijeme / Zaost.</th><th class="num">Bod.</th></tr></thead>
+          <tbody>${lastRace.results.rows.map(row => `<tr class="clickable-row ${row.isPlayer ? 'me-row' : ''}" onclick="openSkierProfile('${row.id.replace(/'/g, "\\'")}')"><td>${row.dnq ? `DNQ (${row.rank}.)` : row.dnf ? 'DNF' : row.rank + '.'}</td><td>${row.bib}</td><td>${bibIcon(row.id)}${row.flag} ${row.name}</td><td class="num">${row.gap}</td><td class="num">${row.pts > 0 ? '+' + row.pts : '-'}</td></tr>`).join('')}</tbody></table>
+        </div>`;
+    }
+
+    function renderStandingsTab() {
+      const discsNow = getActiveDiscsForYear(state.seasonYear);
+      const cats = [{ id: 'overall', label: '🏆 Ukupno' }, ...discsNow.map(d => ({ id: d, label: d })), ...discsNow.map(d => ({ id: 'wcsl_' + d, label: 'WCSL ' + d }))];
+      const list = buildStandingsList(ui.standingsSub), isWcsl = ui.standingsSub.startsWith('wcsl_'), rawDisc = isWcsl ? ui.standingsSub.replace('wcsl_', '') : ui.standingsSub;
+      const labelTxt = rawDisc === 'overall' ? 'Ukupno' : (isWcsl ? 'WCSL ' + rawDisc : DISC_NAMES[rawDisc]);
+      const meIdx = list.findIndex(x => x.isPlayer), meInfo = meIdx !== -1 ? list[meIdx] : null;
+      return `
+        ${state.pendingCalendarSetup ? `<div class="card"><button class="btn btn-success" onclick="proceedToNextSeasonCalendar()">📅 Dalje u novu sezonu (Kalendar)</button></div>` : ''}
+        <div class="sub-tabs">${cats.map(c => `<button class="sub-tab ${ui.standingsSub === c.id ? 'active' : ''}" onclick="setStandingsSub('${c.id}')">${c.label}</button>`).join('')}</div>
+        ${meInfo ? `<div class="me-banner">⛷️ Tvoj plasman (${labelTxt}): <strong>${meIdx + 1}. mjesto</strong> • ${meInfo.pts} bod.</div>` : ''}
+        <div class="card">
+          <div class="card-title"><span>Poredak — ${labelTxt}</span><span class="muted">Klikni za profil</span></div>
+          <table><thead><tr><th>#</th><th>Skijašica</th><th class="center">Pob.</th><th class="num">Bod.</th></tr></thead>
+          <tbody>${list.map((s, i) => `<tr class="clickable-row ${s.isPlayer ? 'me-row' : ''}" onclick="openSkierProfile('${s.id.replace(/'/g, "\\'")}')"><td>${i + 1}.</td><td>${s.flag} ${s.name}</td><td class="center">${s.seasonWins}</td><td class="num"><strong>${s.pts}</strong></td></tr>`).join('')}</tbody></table>
+        </div>`;
+    }
+
+    function renderCalendarTab() {
+      const anyDone = state.calendar.some(r => r.done), nextIdx = state.calendar.findIndex(r => !r.done);
+      const seasonBest = { SL: null, GS: null, SG: null, DH: null, AC: null };
+      state.calendar.forEach(r => {
+        if (!r.done || !r.results) return;
+        const me = r.results.rows.find(x => x.isPlayer);
+        if (!me || me.dnf || !me.rank) return;
+        if (!seasonBest[r.disc] || me.rank <= seasonBest[r.disc].rank) seasonBest[r.disc] = { rank: me.rank, venue: r.venue.replace(' (Finale)', '') };
+      });
+      return `
+        <div class="card">
+          <div class="card-title"><span>📅 Kalendar ${getSeasonLabel(state.seasonYear)}</span></div>
+          ${!state.retired ? `<div class="muted" style="font-weight:700;margin-bottom:5px">🏅 Najbolji plasman ove sezone:</div><div class="pb-grid">${ALL_DISCS.map(d => `<div class="pb-box"><span>${d}</span><strong>${seasonBest[d] ? seasonBest[d].rank + '. mj.' : '—'}</strong><span style="font-size:9px">${seasonBest[d] ? seasonBest[d].venue : ''}</span></div>`).join('')}</div>` : ''}
+          ${!anyDone ? `<button class="btn btn-warning" style="margin-bottom:8px" onclick="openEditCalendarModal()">✏️ Ručno uredi kalendar</button><button class="btn btn-success" onclick="setMainTab('race')">🏁 Kreni u sezonu</button>` : `<p class="muted">Sezona je u tijeku.</p>`}
+        </div>
+        <div class="card">
+          ${state.calendar.map((r, idx) => {
+            const myRow = r.done && r.results ? r.results.rows.find(x => x.isPlayer) : null;
+            const resTxt = myRow ? (myRow.dnf ? 'DNF' : `${myRow.rank}. mj.`) : '';
+            const willRace = !r.done && !state.retired && canPlayerEnterRace(r);
+            return `<div class="cal-item ${r.done ? 'done' : ''} ${idx === nextIdx ? 'next' : ''}">
+              <span>${r.done ? '✅' : idx === nextIdx ? '▶️' : '⏳'} <strong>${idx + 1}.</strong> ${r.flag} ${r.venue} ${r.major ? `<span class="badge badge-${r.major.toLowerCase()}">${r.major}</span>` : ''}</span>
+              <span>${resTxt ? `<span class="cal-rank-tag">${resTxt}</span>` : (willRace ? `<span style="font-size:11px;font-weight:800;color:#60a5fa;margin-right:6px">VOZIŠ</span>` : '')}<span class="badge">${r.disc}</span></span>
+            </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    function render() {
+      renderHeader();
+      const c = document.getElementById('appContent');
+      if (ui.mainTab === 'career') c.innerHTML = renderCareerTab();
+      else if (ui.mainTab === 'race') c.innerHTML = renderRaceTab();
+      else if (ui.mainTab === 'standings') c.innerHTML = renderStandingsTab();
+      else c.innerHTML = renderCalendarTab();
+    }
+
+    applyTheme();
+    loadState();
+    render();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  </script>
+</body>
+</html>
