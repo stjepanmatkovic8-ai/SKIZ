@@ -1599,11 +1599,11 @@
           ${(p.winList && p.winList.length)
             ? p.winList.map(w => `<div style="font-size:13px;padding:4px 0;border-bottom:1px solid rgba(148,163,184,0.12)"><strong>${w.year}.</strong> ${w.flag} ${w.venue} — <span class="badge">${DISC_NAMES[w.disc] || w.disc}</span></div>`).join('')
             : `<div class="muted">Još nema zabilježenih pobjeda.</div>`}
-
-          <div class="wiki-h">🥇 Postolja u Svjetskom kupu (${(p.podiumList || []).length})</div>
-          ${(p.podiumList && p.podiumList.length)
-            ? p.podiumList.map(pod => `<div style="font-size:13px;padding:4px 0;border-bottom:1px solid rgba(148,163,184,0.12)"><strong>${pod.year}.</strong> ${pod.flag} ${pod.venue} — <span class="badge">${DISC_NAMES[pod.disc] || pod.disc}</span> <strong>(${pod.rank}. mj.)</strong></div>`).join('')
-            : `<div class="muted">Još nema zabilježenih postolja.</div>`}
+            
+          <div class="wiki-h">🥈🥉 Postolja u Svjetskom kupu — 2. i 3. mjesto (${(p.podiumList || []).filter(x => x.rank !== 1).length})</div>
+          ${(p.podiumList && p.podiumList.filter(x => x.rank !== 1).length)
+            ? p.podiumList.filter(x => x.rank !== 1).map(pod => `<div style="font-size:13px;padding:4px 0;border-bottom:1px solid rgba(148,163,184,0.12)"><strong>${pod.year}.</strong> ${pod.flag} ${pod.venue} — <span class="badge">${DISC_NAMES[pod.disc] || pod.disc}</span> <strong>(${pod.rank}. mj.)</strong></div>`).join('')
+            : `<div class="muted">Još nema zabilježenih 2. i 3. mjesta.</div>`}
 
           <div class="wiki-h">📅 Kronologija po sezonama</div>
           ${history.length ? `<table><thead><tr><th>Sezona</th><th>Ukupno</th><th class="center">Pob.</th><th>Discipline / Trofeji</th></tr></thead><tbody>${history.map(s => `<tr><td style="white-space:nowrap"><strong>${s.season}</strong><br><span class="muted">${s.age} god.</span></td><td style="white-space:nowrap"><strong>${s.overallRank}</strong><br><span class="muted">${s.overallPts} bod.</span></td><td class="center"><strong>${s.wins}</strong></td><td>${s.discRanks}${s.trophies && s.trophies !== '—' ? `<br><span style="color:#fbbf24;font-weight:700">🏆 ${s.trophies}</span>` : ''}</td></tr>`).join('')}</tbody></table>` : `<div class="muted">Sezonska kronologija upisuje se po završetku svake sezone.</div>`}
