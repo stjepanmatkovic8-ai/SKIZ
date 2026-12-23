@@ -1617,9 +1617,9 @@
           <div class="pb-grid">
             ${ALL_DISCS.map(d => `<div class="pb-box"><span>Best SK ${d}</span><strong>${p.careerBest[d] ? p.careerBest[d] + '.' : '—'}</strong></div>`).join('')}
           </div>
-          <div class="wiki-h">⚔️ Najveće rivalke karijere (Top 3)</div>
+         <div class="wiki-h">⚔️ Najveće rivalke karijere (Top 5)</div>
           ${(() => {
-            const topRiv = Object.values(p.rivalsStats || {}).sort((a, b) => b.score - a.score || b.meetings - a.meetings).slice(0, 3);
+            const topRiv = Object.values(p.rivalsStats || {}).sort((a, b) => b.score - a.score || b.meetings - a.meetings).slice(0, 5);
             if (!topRiv.length) return `<div class="muted">Još nema dovoljno zajedničkih Top 10 plasmana.</div>`;
             return topRiv.map((riv, idx) => `
               <div style="font-size:13px;padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.12);cursor:pointer" onclick="openSkierProfile('${riv.name.replace(/'/g, "\\'")}')">
