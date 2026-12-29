@@ -1821,22 +1821,39 @@
         if (!me || me.dnf || !me.rank) return;
         if (!seasonBest[r.disc] || me.rank <= seasonBest[r.disc].rank) seasonBest[r.disc] = { rank: me.rank, venue: r.venue.replace(' (Finale)', '') };
       });
+
+      const renderCalRow = (r, idx) => {
+        const myRow = r.done && r.results ? r.results.rows.find(x => x.isPlayer) : null;
+        const resTxt = myRow ? (myRow.dnf ? 'DNF' : `${myRow.rank}. mj.`) : '';
+        const willRace = !r.done && !state.retired && canPlayerEnterRace(r);
+        const icon = r.done ? '' : (idx === nextIdx ? '▶️ ' : '⏳ ');
+        return `<div class="cal-item ${r.done ? 'done' : ''} ${idx === nextIdx ? 'next' : ''}">
+          <span>${icon}<strong>${idx + 1}.</strong> ${r.flag} ${r.venue} ${r.major ? `<span class="badge badge-${r.major.toLowerCase()}">${r.major}</span>` : ''}</span>
+          <span>${resTxt ? `<span class="cal-rank-tag">${resTxt}</span>` : (willRace ? `<span style="font-size:11px;font-weight:800;color:#60a5fa;margin-right:6px">VOZIŠ</span>` : '')}<span class="badge">${r.disc}</span></span>
+        </div>`;
+      };
+
+      const myRaces = state.calendar
+        .map((r, idx) => ({ r, idx }))
+        .filter(({ r }) => {
+          const myRow = r.done && r.results ? r.results.rows.find(x => x.isPlayer) : null;
+          return Boolean(myRow) || (!r.done && !state.retired && canPlayerEnterRace(r));
+        });
+
       return `
         <div class="card">
           <div class="card-title"><span>📅 Kalendar ${getSeasonLabel(state.seasonYear)}</span></div>
           ${!state.retired ? `<div class="muted" style="font-weight:700;margin-bottom:5px">🏅 Najbolji plasman ove sezone:</div><div class="pb-grid">${ALL_DISCS.map(d => `<div class="pb-box"><span>${d}</span><strong>${seasonBest[d] ? seasonBest[d].rank + '. mj.' : '—'}</strong><span style="font-size:9px">${seasonBest[d] ? seasonBest[d].venue : ''}</span></div>`).join('')}</div>` : ''}
           ${!anyDone ? `<button class="btn btn-warning" style="margin-bottom:8px" onclick="openEditCalendarModal()">✏️ Ručno uredi kalendar</button><button class="btn btn-success" onclick="setMainTab('race')">🏁 Kreni u sezonu</button>` : `<p class="muted">Sezona je u tijeku.</p>`}
         </div>
+        ${!state.retired ? `
         <div class="card">
-          ${state.calendar.map((r, idx) => {
-            const myRow = r.done && r.results ? r.results.rows.find(x => x.isPlayer) : null;
-            const resTxt = myRow ? (myRow.dnf ? 'DNF' : `${myRow.rank}. mj.`) : '';
-            const willRace = !r.done && !state.retired && canPlayerEnterRace(r);
-            return `<div class="cal-item ${r.done ? 'done' : ''} ${idx === nextIdx ? 'next' : ''}">
-              <span>${r.done ? '✅' : idx === nextIdx ? '▶️' : '⏳'} <strong>${idx + 1}.</strong> ${r.flag} ${r.venue} ${r.major ? `<span class="badge badge-${r.major.toLowerCase()}">${r.major}</span>` : ''}</span>
-              <span>${resTxt ? `<span class="cal-rank-tag">${resTxt}</span>` : (willRace ? `<span style="font-size:11px;font-weight:800;color:#60a5fa;margin-right:6px">VOZIŠ</span>` : '')}<span class="badge">${r.disc}</span></span>
-            </div>`;
-          }).join('')}
+          <div class="card-title"><span>🎿 Moje utrke (${myRaces.length})</span></div>
+          ${myRaces.length ? myRaces.map(({ r, idx }) => renderCalRow(r, idx)).join('') : `<p class="muted">Nema utrka u tvojim aktivnim disciplinama.</p>`}
+        </div>` : ''}
+        <div class="card">
+          <div class="card-title"><span>🌍 Sve utrke sezone (${state.calendar.length})</span></div>
+          ${state.calendar.map((r, idx) => renderCalRow(r, idx)).join('')}
         </div>`;
     }
 
