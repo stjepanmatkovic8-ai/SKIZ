@@ -299,8 +299,16 @@
     .cal-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 6px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); font-size: 13px; gap: 8px; }
     .cal-item.done { opacity: 0.72; }
     .cal-item.next { background: rgba(59, 130, 246, 0.14); border-radius: 8px; padding: 8px; font-weight: 700; }
-    .cal-rank-tag { font-size: 11px; font-weight: 800; color: #34d399; margin-right: 5px; }
-    body.light .cal-rank-tag { color: #059669; }
+.cal-rank-tag { font-size: 11px; font-weight: 800; color: #34d399; margin-right: 5px; }
+ body.light .cal-rank-tag { color: #059669; }
+ .cal-rank-1 { color: #fbbf24; }
+ body.light .cal-rank-1 { color: #b45309; }
+ .cal-rank-2 { color: #cbd5e1; }
+ body.light .cal-rank-2 { color: #475569; }
+ .cal-rank-3 { color: #fb923c; }
+ body.light .cal-rank-3 { color: #c2410c; }
+ .cal-rank-dnf { color: #f87171; }
+ body.light .cal-rank-dnf { color: #dc2626; }
 
     .modal-backdrop {
       position: fixed;
@@ -744,7 +752,7 @@
     ];
 
     let state = null;
-    let ui = { mainTab: 'career', careerSub: 'overview', standingsSub: 'overall', hofCat: 'wins_all', theme: localStorage.getItem('fis_theme_w') || 'dark', subTabScroll: 0 };
+let ui = { mainTab: 'career', careerSub: 'overview', standingsSub: 'overall', hofCat: 'wins_all', theme: localStorage.getItem('fis_theme_w') || 'dark', subTabScroll: 0, skiersSort: 'name' };    
     let liveRace = null;
 
     function getSponsorObj(id) { return SPONSORS.find(s => s.id === id) || null; }
@@ -1718,15 +1726,38 @@
         </div>`;
     }
 
-    function renderAllSkiersView() {
-      const rows = [{ id: 'player', ...state.player, isPlayer: true }, ...state.rivals.filter(r => !r.retired)];
-      return `
-        <div class="card">
-          <div class="card-title"><span>🎿 Aktivne skijašice (${rows.length})</span></div>
-          <table><thead><tr><th>Skijašica</th><th class="center">God</th><th class="center">SL</th><th class="center">GS</th><th class="center">SG</th><th class="center">DH</th><th class="center">AC</th></tr></thead>
-          <tbody>${rows.map(s => `<tr class="clickable-row ${s.isPlayer ? 'me-row' : ''}" onclick="openSkierProfile('${s.id.replace(/'/g, "\\'")}')"><td>${s.flag} ${s.name}</td><td class="center">${s.age}</td><td class="center">${s.SL}</td><td class="center">${s.GS}</td><td class="center">${s.SG}</td><td class="center">${s.DH}</td><td class="center">${s.AC}</td></tr>`).join('')}</tbody></table>
-        </div>`;
-    }
+ function setSkiersSort(col) {
+   ui.skiersSort = col;
+   render();
+ }
+
+ function renderAllSkiersView() {
+   const sortKey = ui.skiersSort || 'name';
+   const rows = [{ id: 'player', ...state.player, isPlayer: true }, ...state.rivals.filter(r => !r.retired)];
+   rows.sort((a, b) => {
+     if (sortKey === 'name') return a.name.localeCompare(b.name, 'hr');
+     if (sortKey === 'age') return a.age - b.age;
+     return (b[sortKey] || 0) - (a[sortKey] || 0);
+   });
+   const sortOpts = [
+     { id: 'name', label: 'A–Ž' },
+     { id: 'age', label: 'God.' },
+     { id: 'SL', label: 'SL' },
+     { id: 'GS', label: 'GS' },
+     { id: 'SG', label: 'SG' },
+     { id: 'DH', label: 'DH' },
+     { id: 'AC', label: 'AC' }
+   ];
+   return `
+     <div class="card">
+       <div class="card-title"><span>🎿 Aktivne skijašice (${rows.length})</span></div>
+       <div class="hof-grid" style="margin-bottom:8px">
+         ${sortOpts.map(o => `<button class="hof-btn ${sortKey === o.id ? 'active' : ''}" onclick="setSkiersSort('${o.id}')">${o.label}</button>`).join('')}
+       </div>
+       <table><thead><tr><th>Skijašica</th><th class="center">God</th><th class="center">SL</th><th class="center">GS</th><th class="center">SG</th><th class="center">DH</th><th class="center">AC</th></tr></thead>
+       <tbody>${rows.map(s => `<tr class="clickable-row ${s.isPlayer ? 'me-row' : ''}" onclick="openSkierProfile('${s.id.replace(/'/g, "\\'")}')"><td>${s.flag} ${s.name}</td><td class="center">${s.age}</td><td class="center">${s.SL}</td><td class="center">${s.GS}</td><td class="center">${s.SG}</td><td class="center">${s.DH}</td><td class="center">${s.AC}</td></tr>`).join('')}</tbody></table>
+     </div>`;
+ }
 
     function renderRaceTab() {
       if (liveRace) {
@@ -1812,15 +1843,59 @@
         </div>`;
     }
 
-    function renderCalendarTab() {
-      const anyDone = state.calendar.some(r => r.done), nextIdx = state.calendar.findIndex(r => !r.done);
-      const seasonBest = { SL: null, GS: null, SG: null, DH: null, AC: null };
-      state.calendar.forEach(r => {
-        if (!r.done || !r.results) return;
-        const me = r.results.rows.find(x => x.isPlayer);
-        if (!me || me.dnf || !me.rank) return;
-        if (!seasonBest[r.disc] || me.rank <= seasonBest[r.disc].rank) seasonBest[r.disc] = { rank: me.rank, venue: r.venue.replace(' (Finale)', '') };
-      });
+function renderCalendarTab() {
+   const anyDone = state.calendar.some(r => r.done), nextIdx = state.calendar.findIndex(r => !r.done);
+   const seasonBest = { SL: null, GS: null, SG: null, DH: null, AC: null };
+   state.calendar.forEach(r => {
+     if (!r.done || !r.results) return;
+     const me = r.results.rows.find(x => x.isPlayer);
+     if (!me || me.dnf || !me.rank) return;
+     if (!seasonBest[r.disc] || me.rank <= seasonBest[r.disc].rank) seasonBest[r.disc] = { rank: me.rank, venue: r.venue.replace(' (Finale)', '') };
+   });
+
+   const renderCalRow = (r, idx) => {
+     const myRow = r.done && r.results ? r.results.rows.find(x => x.isPlayer) : null;
+     let resHtml = '';
+     if (myRow) {
+       if (myRow.dnf) resHtml = `<span class="cal-rank-tag cal-rank-dnf">DNF</span>`;
+       else if (myRow.rank === 1) resHtml = `<span class="cal-rank-tag cal-rank-1">1. mj.</span>`;
+       else if (myRow.rank === 2) resHtml = `<span class="cal-rank-tag cal-rank-2">2. mj.</span>`;
+       else if (myRow.rank === 3) resHtml = `<span class="cal-rank-tag cal-rank-3">3. mj.</span>`;
+       else resHtml = `<span class="cal-rank-tag">${myRow.rank}. mj.</span>`;
+     }
+     const willRace = !r.done && !state.retired && canPlayerEnterRace(r);
+     const icon = r.done ? '' : (idx === nextIdx ? '▶️ ' : '⏳ ');
+     return `<div class="cal-item ${r.done ? 'done' : ''} ${idx === nextIdx ? 'next' : ''}">
+       <span>${icon}<strong>${idx + 1}.</strong> ${r.flag} ${r.venue} ${r.major ? `<span class="badge badge-${r.major.toLowerCase()}">${r.major}</span>` : ''}</span>
+       <span>${resHtml || (willRace ? `<span style="font-size:11px;font-weight:800;color:#60a5fa;margin-right:6px">VOZIŠ</span>` : '')}<span class="badge">${r.disc}</span></span>
+     </div>`;
+   };
+
+   const myRaces = state.calendar
+     .map((r, idx) => ({ r, idx }))
+     .filter(({ r }) => {
+       const myRow = r.done && r.results ? r.results.rows.find(x => x.isPlayer) : null;
+       return Boolean(myRow) || (!r.done && !state.retired && canPlayerEnterRace(r));
+     });
+
+   return `
+     <div class="card">
+       <div class="card-title"><span>📅 Kalendar ${getSeasonLabel(state.seasonYear)}</span></div>
+       ${!state.retired ? `<div class="muted" style="font-weight:700;margin-bottom:5px">🏅 Najbolji plasman ove sezone:</div><div class="pb-grid">${ALL_DISCS.map(d => `<div class="pb-box"><span>${d}</span><strong>${seasonBest[d] ? seasonBest[d].rank + '. mj.' : '—'}</strong><span style="font-size:9px">${seasonBest[d] ? seasonBest[d].venue : ''}</span></div>`).join('')}</div>` : ''}
+       ${!anyDone ? `<button class="btn btn-warning" style="margin-bottom:8px" onclick="openEditCalendarModal()">✏️ Ručno uredi kalendar</button><button class="btn btn-success" onclick="setMainTab('race')">🏁 Kreni u sezonu</button>` : `<p class="muted">Sezona je u tijeku.</p>`}
+     </div>
+     ${!state.retired ? `
+     <div class="card">
+       <div class="card-title"><span>🎿 Moje utrke (${myRaces.length})</span></div>
+       ${myRaces.length ? myRaces.map(({ r, idx }) => renderCalRow(r, idx)).join('') : `<p class="muted">Nema utrka u tvojim aktivnim disciplinama.</p>`}
+     </div>` : ''}
+     <details class="card">
+       <summary class="card-title" style="cursor:pointer;margin-bottom:0"><span>🌍 Sve utrke sezone (${state.calendar.length})</span><span class="muted">Klikni za prikaz</span></summary>
+       <div style="margin-top:10px">
+         ${state.calendar.map((r, idx) => renderCalRow(r, idx)).join('')}
+       </div>
+     </details>`;
+ }
 
       const renderCalRow = (r, idx) => {
         const myRow = r.done && r.results ? r.results.rows.find(x => x.isPlayer) : null;
